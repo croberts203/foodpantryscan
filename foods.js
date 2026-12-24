@@ -29,9 +29,9 @@ sourcream|Sour cream|Dairy & eggs|F||14||7|milk|||#fdfaf0
 cheddar|Cheddar cheese|Dairy & eggs|F||90|180|28|milk|meat|cheese,sharp cheddar,shredded cheese,colby,monterey jack|#f7a823
 mozzarella|Mozzarella|Dairy & eggs|F||21|180|7|milk|meat|mozzarella cheese,string cheese|#fbf5e2
 parmesan|Parmesan|Dairy & eggs|F||90|180|30|milk|meat|parmesan cheese,parmigiano,pecorino|#f3dc93
-feta|Feta|Dairy & eggs|F||21|90|7|milk|meat|feta cheese,goat cheese|#fdf8ee
+feta|Feta|Dairy & eggs|F||21|90|7|milk|meat|feta cheese|#fdf8ee
 creamcheese|Cream cheese|Dairy & eggs|F||14||10|milk|||#fcf6e8
-ricotta|Ricotta|Dairy & eggs|F||7||5|milk|meat|cottage cheese|#fbf7ec
+ricotta|Ricotta|Dairy & eggs|F||7||5|milk|meat|ricotta cheese|#fbf7ec
 tofu|Firm tofu|Dairy & eggs|F||14|90|3|soy|gluten|tofu|#f3e8cc
 oatmilk|Unsweetened oat milk|Dairy & eggs|F||14||7|starch|gluten|oat milk|#efe2c6
 coconutmilk|Coconut milk (canned)|Canned & jarred|P|365|||4||nut|coconut milk,coconut cream|#fdfcf7
@@ -49,7 +49,7 @@ quinoa|Quinoa|Dry goods|P|365|||180|starch|gluten||#e0c48d
 oats|Rolled oats|Dry goods|P|180|||180|starch|gluten|oatmeal,oats,quick oats|#dfc69b
 cereal|Breakfast cereal|Dry goods|P|180|||60|starch|gluten milk nut peanut soy sugar|cereal,corn flakes,granola|#e3a94b
 lentils|Dried lentils|Dry goods|P|365||||starch|gluten|lentils,red lentils,green lentils|#a4733c
-driedbeans|Dried beans|Dry goods|P|365||||starch||pinto beans,navy beans,split peas|#8f5a3c
+driedbeans|Dried beans|Dry goods|P|365||||starch||navy beans,split peas,dry beans|#8f5a3c
 breadcrumbs|Breadcrumbs|Dry goods|P|120|||120|gluten starch|milk egg soy sesame|panko,bread crumbs|#dcaa62
 grits|Grits or cornmeal|Dry goods|P|365|||180|starch|gluten|grits,cornmeal,polenta|#f5d064
 crackers|Crackers|Snacks|P|240|||14|gluten starch|milk soy sesame|saltines|#e8c284
@@ -128,7 +128,7 @@ bellpepper|Bell peppers|Produce|F||4|180||||bell pepper,peppers,red pepper,green
 jalapeno|Jalapeños|Produce|F||7|365||||jalapeno,jalapenos,chile peppers|#4d8a2b
 tomatoes|Tomatoes|Produce|P|3|5|240||||tomato,cherry tomatoes,grape tomatoes,roma tomatoes|#e8402a
 lettuce|Lettuce|Produce|F||7|||||romaine,iceberg,salad mix,spring mix,salad|#97c24c
-spinach|Spinach|Produce|F||3|300||||baby spinach,kale,greens,collard greens|#3f7d34
+spinach|Spinach|Produce|F||3|300||||baby spinach,greens|#3f7d34
 cabbage|Cabbage|Produce|F||14|300||||coleslaw mix|#bcd68a
 broccoli|Broccoli|Produce|F||3|300||||broccoli florets|#4c8c3a
 cauliflower|Cauliflower|Produce|F||3|300||||cauliflower rice,riced cauliflower|#f5efdc
@@ -200,6 +200,64 @@ allspice|Ground allspice|Spices|P|730|||||||#7a4a2c
 berbere|Berbere spice|Spices|P|730|||||gluten||#b13f1d
 bayleaf|Bay leaves|Spices|P|365||||||bay leaf|#7f8f5a
 redwine|Dry red wine|Other|P|365|||3|alcohol||cooking wine|#6d1530
+kale|Kale or collard greens|Produce|F||4|240||||kale,collard greens,collards|#3f6b35
+brussels|Brussels sprouts|Produce|F||4|300||||brussel sprouts|#7fa04a
+beets|Beets|Produce|F||14|240||||beet,beetroot|#8a1f4a
+squash|Butternut squash|Produce|P|30|7|300||||winter squash,acorn squash,butternut|#e8963a
+parsnips|Parsnips|Produce|F||14|240||||parsnip|#eadfb8
+turnips|Turnips|Produce|F||14|240||||turnip,rutabaga|#e6d5dd
+snowpeas|Snow or snap peas|Produce|F||3|240||||snow peas,snap peas,sugar snap peas|#6fae3f
+fennel|Fennel|Produce|F||5|||||fennel bulb|#d9e5b5
+arugula|Arugula|Produce|F||4|||||rocket|#4f8a3a
+cherries|Cherries|Produce|F||4|240||||cherry|#8f1630
+cranberries|Cranberries|Produce|F||21|300||||fresh cranberries|#b3172f
+edamame|Shelled edamame|Frozen|Z||3|240||soy||edamame|#8fbf4d
+cookedchicken|Cooked chicken|Meat & fish|F||3|60||meat poultry|gluten soy|rotisserie chicken,shredded chicken|#ecc79c
+cookedturkey|Cooked turkey|Meat & fish|F||3|60||meat poultry||roast turkey,leftover turkey|#e6c3a0
+italiansausage|Italian sausage|Meat & fish|F||1|30||meat pork red|gluten milk soy|italian sausage|#b56a55
+crab|Canned crab meat|Canned & jarred|P|730|||3|shell||crab,crabmeat|#f3b9a0
+cannedsalmon|Canned salmon|Canned & jarred|P|730|||3|fish||canned salmon,pink salmon|#ee9f85
+pintobeans|Pinto beans (canned)|Canned & jarred|P|730|||3|starch||pinto beans|#b98262
+refriedbeans|Refried beans (canned)|Canned & jarred|P|365|||3|starch|pork meat|refried beans|#a8704f
+artichokes|Artichoke hearts|Canned & jarred|P|365|||5|||artichoke hearts,artichokes|#a9b46a
+sundried|Sun-dried tomatoes in oil|Canned & jarred|P|365|||14|||sun-dried tomatoes,sundried tomatoes|#a8301f
+pumpkin|Canned pumpkin|Canned & jarred|P|365|||4|||pumpkin,pumpkin puree|#e8842a
+applesauce|Unsweetened applesauce|Canned & jarred|P|365|||7||sugar|applesauce|#ecd08a
+creamsoup|Condensed cream soup|Canned & jarred|P|365|||3|milk gluten starch|soy meat|cream of mushroom soup|#e8d8b8
+goatcheese|Goat cheese|Dairy & eggs|F||14|90|7|milk|meat|goat cheese,chevre|#fbf6ea
+bluecheese|Blue cheese|Dairy & eggs|F||21|90|7|milk|meat gluten|blue cheese,gorgonzola|#e3e6ea
+cottagecheese|Cottage cheese|Dairy & eggs|F||7||5|milk||cottage cheese|#fcf9f0
+evapmilk|Evaporated milk|Canned & jarred|P|365|||4|milk||evaporated milk|#f6ecd4
+drymilk|Nonfat dry milk|Baking|P|365|||90|milk||powdered milk,dry milk|#fbf6e6
+margarine|Margarine|Dairy & eggs|F||60|180||milk|soy|margarine|#ffe48a
+couscous|Couscous|Dry goods|P|365||||gluten starch||couscous|#ecd28c
+barley|Pearled barley|Dry goods|P|365||||gluten starch||barley,pearl barley|#d6b98a
+eggnoodles|Egg noodles|Dry goods|P|365||||gluten starch egg|soy|egg noodles|#f2d074
+gnocchi|Potato gnocchi|Dry goods|P|120|||3|gluten starch|egg milk|gnocchi|#efdca0
+tortellini|Cheese tortellini|Dairy & eggs|F||7|60|3|gluten starch egg milk|soy meat|tortellini,ravioli|#efcf80
+naan|Naan bread|Bakery|P|4|7|90||gluten starch milk|egg soy|naan,flatbread|#e6bd84
+wwflour|Whole wheat flour|Baking|P|90||240||gluten starch||whole wheat flour,wheat flour|#c79a63
+grahamcrackers|Graham crackers|Snacks|P|180|||14|gluten starch sugar|milk soy|graham crackers|#cf9652
+popcorn|Popcorn|Snacks|P|365||||starch||popcorn kernels|#fbeeb8
+piecrust|Frozen pie crust|Frozen|Z||2|60||gluten starch|milk egg soy|pie crust,pie shell|#e2b878
+coconutflakes|Unsweetened coconut flakes|Baking|P|180|||120||nut|shredded coconut,coconut flakes|#fbfaf2
+cashews|Cashews|Snacks|P|90||270|30|nut|peanut|cashew|#eacb95
+pumpkinseeds|Pumpkin seeds|Snacks|P|90||270|30||nut peanut|pepitas|#7d9355
+sunflowerseeds|Sunflower seeds|Snacks|P|90||270|30||nut peanut|sunflower kernels|#b9ad93
+chiaseeds|Chia seeds|Dry goods|P|365|||180|||chia|#54505a
+dates|Dates|Dry goods|P|180|||90|||medjool dates|#6d3a22
+driedcranberries|Dried cranberries|Dry goods|P|180|||90|sugar||craisins|#99182e
+orangejuice|Orange juice|Other|F||7|240|7|||orange juice|#ffab2e
+pesto|Basil pesto|Oils & condiments|F||7|120|5|milk nut|meat|pesto|#5f8f35
+hoisin|Hoisin sauce|Oils & condiments|P|365|||180|soy gluten sugar|sesame|hoisin|#4a2018
+basil|Dried basil|Spices|P|720||||||dried basil|#5d7a3f
+rosemary|Dried rosemary|Spices|P|720||||||rosemary|#62764a
+sage|Dried sage|Spices|P|720||||||sage|#8d9a75
+nutmeg|Ground nutmeg|Spices|P|720||||||nutmeg|#99693f
+groundginger|Ground ginger|Spices|P|720||||||ground ginger|#d2ac68
+onionpowder|Onion powder|Spices|P|720||||||onion powder|#ecdcb4
+cayenne|Cayenne pepper|Spices|P|720||||||cayenne|#c23a1c
+driedparsley|Dried parsley|Spices|P|720||||||parsley flakes|#5b8145
 otherpantry|Something else (shelf)|Other|P|180|||7|||| #cbbfd0
 otherfridge|Something else (fridge)|Other|F||5|60|3|||| #cbbfd0
 otherfrozen|Something else (freezer)|Other|Z|||60|2|||| #cbbfd0
@@ -222,7 +280,7 @@ onion:4093 Yellow onions,4665 Small yellow onions,4663 White onions,4082 Red oni
 potatoes:4072 Russet potatoes,4073 Red potatoes,4083 White potatoes,4727 Yellow potatoes;sweetpotatoes:4074 Sweet potatoes,4091 Sweet potatoes,4816 Sweet potatoes,4817 Sweet potatoes
 carrots:4562 Carrots,4094 Bunched carrots;celery:4070 Celery;broccoli:4060 Broccoli,4548 Broccoli crowns;cauliflower:4079 Cauliflower,4572 Large cauliflower;cabbage:4069 Green cabbage,4554 Red cabbage,4555 Savoy cabbage
 cucumber:4062 Cucumbers,4593 English cucumbers;zucchini:4067 Zucchini,4782 Yellow squash;eggplant:4081 Eggplant;greenbeans:4066 Green beans;okra:4655 Okra
-lettuce:4061 Iceberg lettuce,4640 Romaine lettuce,4075 Red leaf lettuce,4076 Green leaf lettuce;spinach:4090 Spinach,4614 Collard greens,4627 Kale;mushrooms:4085 White mushrooms,4645 Mushrooms,4648 Cremini mushrooms,4650 Portabella mushrooms
+lettuce:4061 Iceberg lettuce,4640 Romaine lettuce,4075 Red leaf lettuce,4076 Green leaf lettuce;spinach:4090 Spinach;kale:4614 Collard greens,4627 Kale;mushrooms:4085 White mushrooms,4645 Mushrooms,4648 Cremini mushrooms,4650 Portabella mushrooms
 cilantro:4889 Cilantro;parsley:4899 Parsley,4901 Italian parsley;freshbasil:4885 Basil;mint:4896 Mint;dill:4891 Dill;radishes:4089 Radishes;asparagus:4080 Asparagus;freshcorn:4077 White corn,4078 Yellow corn,4590 Corn
 berries:4247 Strawberries,4250 Strawberries,4240 Blueberries,4054 Raspberries,4239 Blackberries;grapes:4022 Green grapes,4023 Red grapes;pears:4409 Bartlett pears,4416 Anjou pears,4026 Bosc pears
 peaches:4037 Peaches,4038 Peaches,4044 Peaches,4036 Nectarines,4378 Nectarines,4039 Black plums,4040 Black plums,4042 Red plums,3302 Apricots;mangoes:4051 Mangoes,4959 Mangoes;pineapple:4029 Pineapple,4430 Pineapple;kiwi:4030 Kiwi

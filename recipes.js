@@ -166,9 +166,9 @@ Moqueca fish stew|Latin American|Dinner|35|4|whitefish:1.5 lb:in chunks;coconutm
 Weeknight feijoada|Latin American|Dinner|70|8|blackbeans:4 can:with some liquid;sausage:14 oz:sliced;porkshoulder:1 lb:small cubes;bacon:4 slice:chopped;onion:1:diced;garlic:6 clove:minced;bayleaf:2;oranges:1;rice:2 cup;spinach:6 cup:or collards;salt:0.5 tsp|Crisp the bacon. Brown the pork and sausage in the fat.~Add the onion and garlic and soften.~Add the beans, bay and 2 cups of water and simmer 45 minutes, until the pork is tender and well past 145°F. Cook the rice.~Wilt the greens separately. Remove the bay and serve with orange slices.
 Black bean arepas|Latin American|Lunch|40|4|grits:2 cup:precooked arepa cornmeal only;blackbeans:1 can:drained;avocado:2:sliced;tomatoes:1:sliced;lime:1;cumin:1 tsp;vegoil:3 tbsp;salt:1.25 tsp;?mozzarella:1 cup:shredded|Mix the cornmeal and 1 teaspoon of the salt with 2.5 cups of warm water. Rest 5 minutes and shape 8 thick patties.~Cook in the oil over medium heat 6 minutes a side, then bake at 375°F for 12 minutes, until they sound hollow.~Warm the beans with the cumin, lime juice and remaining salt and mash lightly.~Split the arepas and fill with beans, avocado and tomato.
 `;
-const RECIPES = RECIPE_ROWS.trim().split('\n').map(row => {
+const RECIPES = (RECIPE_ROWS.trim() + '\n' + MORE_ROWS.trim()).split('\n').map(row => {
   const c = row.split('|');
   return {id:'r-'+c[0].toLowerCase().replace(/[^a-z0-9]+/g,'-'), name:c[0], cuisine:c[1], meal:c[2], mins:+c[3], serves:+c[4],
     ing:c[5].split(';').map(s => { const opt = s[0]==='?'; const [k,a='',p=''] = (opt?s.slice(1):s).split(':'); const m = a.match(/^([\d.]+)\s*(.*)$/); return {food:k, n:m?+m[1]:null, unit:m?m[2]:a, prep:p, opt}; }),
-    steps:c[6].split('~')};
+    steps:c[6].split('~'), fam:c[7] || ''};
 });
