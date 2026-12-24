@@ -1,5 +1,20 @@
 {
+ "id": "/",
  "name": "Food Pantry Scan",
+ "categories": [
+  "food",
+  "lifestyle"
+ ],
+ "shortcuts": [
+  {
+   "name": "Recipes",
+   "url": "./#recipes"
+  },
+  {
+   "name": "Shopping list",
+   "url": "./#shopping"
+  }
+ ],
  "short_name": "Pantry Scan",
  "description": "Scan groceries, know when to replace them, and cook from more than 2,000 recipes that fit your diet.",
  "start_url": "./",

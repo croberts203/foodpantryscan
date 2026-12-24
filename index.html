@@ -6,7 +6,13 @@
 <title>Food Pantry Scan</title>
 <meta name="claude:search" content="Food Pantry Scan, a home pantry and recipe app. Scan barcodes to add food, see when each item should be replaced on illustrated shelves, get an automatic shopping list, and browse recipes from 22 cuisines filtered to your diet, allergies, sodium and carb limits and favorite foods. Yellow and plum look with drawn jars, cans and plates. Also: food inventory, expiration tracker, grocery list, cookbook.">
 <meta name="description" content="Scan groceries, know when to replace them, and cook from more than 2,000 recipes that fit your diet.">
-<meta name="theme-color" content="#ffd23f">
+<link rel="canonical" href="https://foodpantryscan.com/">
+<meta property="og:title" content="Food Pantry Scan">
+<meta property="og:description" content="Scan groceries, know when to replace them, and cook from more than 2,000 recipes that fit your diet.">
+<meta property="og:url" content="https://foodpantryscan.com/">
+<meta property="og:image" content="https://foodpantryscan.com/icon-512.png">
+<meta name="theme-color" content="#ffd23f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#5b2a66" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -37,6 +43,14 @@ nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stro
 nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c9281a,#ff8a78);color:light-dark(#fff,#2b1230);border-radius:99px;min-width:19px;padding:0 5px;font-size:13px;line-height:19px;text-align:center}
 @media(min-width:900px){body{padding-bottom:30px}nav{position:sticky;inset:0 0 auto 0;border:0;border-bottom:2px solid var(--line);display:flex;justify-content:center;gap:26px}nav a{display:flex;font-size:16px;gap:8px;padding:12px 10px;align-items:center}nav a[aria-current]::before{top:auto;bottom:-2px;left:0;width:100%;border-radius:4px 4px 0 0}nav b{position:static}}
 </style>
+<style>
+.top{background:var(--sun);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 0;min-height:52px}.brand{display:flex;align-items:center;gap:9px;font:800 20px/1 Gabarito,sans-serif;color:var(--ink);text-decoration:none;min-height:44px}.brand svg{width:26px;height:30px;flex:none}
+#inst{min-height:40px;padding:5px 14px}
+@media(max-width:899px){.top + nav ~ main .band{padding-top:12px}}
+@media(min-width:900px){.top{position:absolute;z-index:6;inset:0 0 auto 0;height:50px;min-height:0;padding:0 18px;background:none;pointer-events:none}.top>*{pointer-events:auto}}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 26px;margin:14px 0 18px;padding:0;list-style:none;counter-reset:s}.steps3 li{counter-increment:s;padding-left:42px;position:relative}.steps3 li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btnink);font:700 17px/30px Gabarito,sans-serif;text-align:center}.steps3 b{display:block}
+</style>
+<header class="top"><a class="brand" href="#pantry"><svg viewBox="0 0 26 30" aria-hidden="true"><rect x="5" y="1" width="16" height="4.5" rx="1.5" fill="currentColor"/><rect x="2.5" y="6.5" width="21" height="22" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M7 12v11M10 12v11M13.5 12v11M16 12v11M19 12v11" stroke="#2b1230" stroke-width="1.7"/><path d="M4 17.5h18" stroke="#c9281a" stroke-width="1.6"/></svg>Food Pantry Scan</a><button class="b" id="inst" data-act="install" hidden>Get the app</button></header>
 <nav aria-label="Sections">
 <a href="#pantry"><svg viewBox="0 0 24 24"><path d="M3 11h18M3 21h18M6 11V5h5v6M14 11V7h4v4M7 21v-6h4v6M15 21v-5h3v5"/></svg>Pantry<b id="nPantry" hidden></b></a>
 <a href="#recipes"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Recipes</a>
@@ -52,7 +66,7 @@ nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c928
 .it{border:0;background:none;padding:12px 6px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:0}
 .it svg{width:74px;height:86px;display:block}.it span{display:block;width:calc(100% + 12px);margin-inline:-6px;border-top:9px solid light-dark(#b9763e,#7b4a63);padding:7px 5px 8px;min-height:82px;line-height:1.2;font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .it em{display:block;font-style:normal;font-size:13px;margin-top:3px}.past{color:var(--red)}.soon{color:var(--amber)}.good{color:var(--ok)}
-.empty{background:var(--sunk);border-radius:18px;padding:26px;margin:20px 0;max-width:640px}
+.empty{background:var(--sunk);border-radius:18px;padding:26px;margin:20px 0;max-width:640px}.empty.wel{max-width:none}
 </style>
 <main id="v-pantry"><div class="band"><div class="w"><h1 id="pTitle">Your pantry</h1><p id="pSub">Loading your food…</p><div class="row"><button class="b go" data-act="scan">Scan a barcode</button><button class="b" data-act="add">Add by hand</button></div></div></div>
 <div class="w"><div class="tools"><input id="pq" type="search" placeholder="Find a food" aria-label="Find a food"><div class="row" id="pLoc"></div></div><div id="pList" style="padding-top:10px"></div></div></main>
@@ -86,6 +100,7 @@ dialog{border:0;border-radius:20px;background:var(--panel);color:var(--ink);padd
 </style>
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button class="cl" data-act="close" aria-label="Close">×</button></div><div class="db" id="dB"></div></dialog>
 <div id="toast" role="status" hidden></div>
+<input id="restoreF" type="file" accept=".json,application/json" hidden aria-label="Backup file">
 <input id="photo" type="file" accept="image/*" capture="environment" hidden aria-label="Photo of a package">
 <script src="foods.js"></script>
 <script src="recipes2.js"></script>
