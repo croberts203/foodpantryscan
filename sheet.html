@@ -1,4 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>wait</title><style>html,body{margin:0;background:#fff;overflow:hidden}#g{display:grid;grid-template-columns:repeat(4,480px);grid-auto-rows:320px}img{width:480px;height:320px;object-fit:cover;display:block}</style><div id="g"></div><script src="photos.js"></script><script>
-const n=+new URLSearchParams(location.search).get('n'),R=PHOTO_ROWS.trim().split('\n').slice(n*12,n*12+12);let left=R.length;
-R.forEach((l,i)=>{const [f,,,h]=l.split('|'),u=encodeURIComponent(f),m=new Image(),b=new TextEncoder().encode(f).length>160?'thumbnail.jpg':u;m.src=`https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h}/${u}/500px-${b}`;const go=()=>{if(!--left){document.title='ready '+n;const p=document.createElement('p');p.textContent='ready'+n;p.style.cssText='position:absolute;top:970px;margin:0;font-size:9px';document.body.append(p)}};m.onload=go;m.onerror=()=>{m.alt='BAD'+(n*12+i);go()};g.append(m)});
-</script>
