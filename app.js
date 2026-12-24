@@ -93,10 +93,10 @@ function textTags(text) {
 
 /* ---------- replace-by dates ---------- */
 function due(it) {
-  const f = FOODS[it.food] || FOODS.otherpantry, days = f.days[it.loc] ?? null;
-  const base = it.base || it.added;
+  const f = FOODS[it.food] || FOODS.otherpantry; let days = f.days[it.loc] ?? null; if (it.food === 'eggs' && it.packed && it.loc === 'F') days = 28; // USDA: 4 to 5 weeks past the pack date
+  const packed = validDate(it.packed) && it.packed <= today() ? it.packed : null, base = packed || it.base || it.added;
   let date = it.printed || null, why = it.printed ? (it.src === 'code' ? 'the date stored in the barcode' : 'the date printed on the package') : '';
-  if (!date && days != null) { date = plus(base, it.thawed ? Math.min(days, 2) : days); why = `an estimate: ${span(it.thawed ? Math.min(days, 2) : days)} in the ${LOC[it.loc].toLowerCase()} from ${nice(base)}`; }
+  if (!date && days != null) { date = plus(base, it.thawed ? Math.min(days, 2) : days); why = `an estimate: ${span(it.thawed ? Math.min(days, 2) : days)} in the ${LOC[it.loc].toLowerCase()} from ${packed ? 'the packed date, ' : ''}${nice(base)}`; }
   if (!date) { date = plus(base, 5); why = `a cautious 5 days, since this is not usually kept in the ${LOC[it.loc].toLowerCase()}`; }
   if (it.opened && it.loc !== 'Z' && f.open != null) { const o = plus(it.opened, f.open); if (o < date) { date = o; why = `${span(f.open)} after you opened it on ${nice(it.opened)}`; } }
   return {date, why, left: until(date), total: Math.max(1, Math.round((parse(date) - parse(base)) / 864e5))};
@@ -220,8 +220,8 @@ function vMy() {
   <h2>Limits per serving</h2><p class="sm" style="margin:4px 0 10px">Recipes over a limit are hidden. The numbers are estimates, so leave some room if a limit matters for your health.</p><div class="g2" style="max-width:640px">${[['maxNa','Sodium',[400,600,800,1200],'mg'],['maxCarb','Carbs',[15,30,45,60],'g'],['maxKcal','Calories',[400,500,650,800],'']].map(([k, l, o, u]) => `<label class="f">${l}<select class="lim" id="${k}"><option value="0">No limit</option>${o.map(v => `<option value="${v}" ${p[k] === v ? 'selected' : ''}>Up to ${v.toLocaleString()} ${u}</option>`).join('')}</select></label>`).join('')}</div>
   <label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:24px"><input type="checkbox" id="noSalt" ${p.noSalt ? 'checked' : ''}>I leave out the added salt, so count sodium without it</label>
   <h2>Shopping list timing</h2><label class="f" style="max-width:340px;margin-top:8px">Add food this long before its date<select id="leadSel">${[0,1,3,7,14].map(d => `<option value="${d}" ${p.lead === d ? 'selected' : ''}>${d ? d + (d === 1 ? ' day' : ' days') : 'On the day'}</option>`).join('')}</select></label>
-  <details style="margin:24px 0 40px"><summary style="cursor:pointer;font-weight:600;min-height:44px">How replace-by dates are worked out</summary><p>A date held in the barcode is used first, then the printed date you enter. Without either, the app counts from the day you scanned the food, using the short end of published storage times for the shelf, fridge or freezer. Opening a package shortens it. Freezer dates are about quality, since food held at 0°F stays safe.</p><p>Estimates come from the <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold storage chart</a>, <a href="https://pubs.nmsu.edu/_e/E118/">New Mexico State University guide E-118</a> and <a href="https://hgic.clemson.edu/factsheet/food-storage/">Clemson Extension</a>. Foods those charts leave out use a cautious guess. Throw out anything that smells, looks or feels wrong, and any can that bulges or leaks, whatever the date says.</p><p>Always use the printed date for infant formula.</p></details>
-  <details style="margin:0 0 40px"><summary style="cursor:pointer;font-weight:600;min-height:44px">Where the food data comes from</summary><p>Recipe nutrition uses the <a href="https://fdc.nal.usda.gov/">USDA</a> National Nutrient Database for Standard Reference, Release 28. A few ingredients USDA does not list, such as gochujang and curry paste, use typical label values. Draining, trimming and brands all change the real numbers.</p><p>Barcode details come from <a href="https://world.openfoodfacts.org/">Open Food Facts</a>, a volunteer database shared under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Check them against the package.</p></details>`;
+  <details style="margin:24px 0 40px"><summary style="cursor:pointer;font-weight:600;min-height:44px">How replace-by dates are worked out</summary><p>A date held in the barcode is used first, then the best-by date you enter. Without either, the app counts from the packed date if you gave one, or from the day you scanned the food, using the short end of published storage times for the shelf, fridge or freezer. Opening a package shortens it. Freezer dates are about quality, since food held at 0°F stays safe.</p><p>Estimates come from the <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">FoodSafety.gov cold storage chart</a>, <a href="https://pubs.nmsu.edu/_e/E118/">New Mexico State University guide E-118</a> and <a href="https://hgic.clemson.edu/factsheet/food-storage/">Clemson Extension</a>. Foods those charts leave out use a cautious guess. Throw out anything that smells, looks or feels wrong, and any can that bulges or leaks, whatever the date says.</p><p>Always use the printed date for infant formula.</p></details>
+  <details style="margin:0 0 40px"><summary style="cursor:pointer;font-weight:600;min-height:44px">Where the food data comes from</summary><p>Recipe nutrition uses the <a href="https://fdc.nal.usda.gov/">USDA</a> National Nutrient Database for Standard Reference, Release 28. A few ingredients USDA does not list, such as gochujang and curry paste, use typical label values. Draining, trimming and brands all change the real numbers.</p><p>Barcode details come from <a href="https://world.openfoodfacts.org/">Open Food Facts</a>, a volunteer database shared under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Products it does not have are looked up in USDA’s branded foods list. Check either one against the package.</p></details>`;
 }
 function foodOptions(sel, plain) { return AISLES.map(a => { const l = Object.values(FOODS).filter(f => f.aisle === a && !(plain && f.key.startsWith('other'))); return l.length ? `<optgroup label="${a}">${l.map(f => `<option value="${f.key}" ${f.key === sel ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</optgroup>` : ''; }).join(''); }
 
@@ -239,21 +239,24 @@ function itemForm(d) {
   show(d.id ? 'Edit food' : d.barcode ? (d.name ? 'Add to pantry' : 'New barcode') : 'Add food', `
   ${d.msg ? `<p class="note">${esc(d.msg)}</p>` : ''}<div id="fWarn"></div>
   <form id="itemF"><label class="f">Name<input id="fName" required maxlength="80" value="${esc(draft.name)}" placeholder="Black beans, 15 oz"></label>
-  ${d.barcode ? `<p class="sm">Barcode ${esc(d.barcode)}${!d.name && ai ? ` <button type="button" class="x" data-act="lookup">Look it up on the web</button>` : ''}</p>` : ''}
+  ${d.barcode ? `<p class="sm">${esc(codeText(d.barcode))}${!d.name && ai && /^\d/.test(d.barcode) ? ` <button type="button" class="x" data-act="lookup">Look it up on the web</button>` : ''}</p>` : ''}
   <div class="g2"><label class="f">Kind of food<select id="fFood">${foodOptions(draft.food)}</select></label><label class="f">Kept in<select id="fLoc">${Object.entries(LOC).map(([k, v]) => `<option value="${k}" ${draft.loc === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-  <label class="f">Package date<input id="fDate" type="date" value="${esc(draft.printed || '')}"></label><label class="f">How many<input id="fQty" type="number" min="1" max="99" value="${+draft.qty || 1}"></label></div>
+  <label class="f">Best-by date<input id="fDate" type="date" value="${esc(draft.printed || '')}"></label><label class="f">Packed on<input id="fPack" type="date" max="${today()}" value="${esc(draft.packed || '')}"></label><label class="f" id="eggL">Carton day number<input id="fJul" inputmode="numeric" maxlength="3" placeholder="001 to 365"></label><label class="f">How many<input id="fQty" type="number" min="1" max="99" value="${+draft.qty || 1}"></label></div>
   ${d.id ? '' : `<p><button type="button" class="b" data-act="labelphoto" ${ai && aiImages ? '' : 'hidden'}>Read the date from a photo</button></p>`}
   <p class="note" id="fDue" role="status"></p><div class="row"><button class="b go">${d.id ? 'Save changes' : again ? 'Save and scan next' : 'Save'}</button>${again && !d.id ? '<button type="button" class="b" data-act="savedone">Save and finish</button>' : ''}</div></form>`);
   draft.auto = !d.id && !d.known; preview();
 }
-function readForm() { const o = bare({...draft}); ['msg','known','auto','token'].forEach(k => delete o[k]);
+function readForm() { const o = bare({...draft}); ['msg','known','auto','token','usda'].forEach(k => delete o[k]);
   const printed = $('fDate').value, was = draft.printed || '';
   Object.assign(o, {kind:'item', name:$('fName').value.trim(), food:$('fFood').value, loc:$('fLoc').value, qty:Math.max(1, Math.min(99, +$('fQty').value || 1))});
   if (printed !== was) o.src = 'label'; if (validDate(printed)) o.printed = printed; else { delete o.printed; delete o.src; }
+  if (validDate($('fPack').value)) o.packed = $('fPack').value; else delete o.packed;
   o.base ||= o.added; return o; }
+// Egg cartons show the packing day as a number: 001 is January 1.
+function dayNumber(v) { const n = +v, now = new Date(); if (!/^\d{1,3}$/.test(v) || n < 1 || n > 366) return ''; let y = now.getFullYear(), d = new Date(y, 0, n); if (d > now) d = new Date(--y, 0, n); return d.getFullYear() === y ? iso(d) : ''; }
 function preview() {
-  if (!$('fDue')) return; const o = readForm(), d = due(o);
-  $('fDue').innerHTML = `<b>Replace by ${nice(d.date)}</b> <span class="${status(d.left)}">(${leftText(d.left)})</span><br><span class="sm">Based on ${esc(d.why)}.${o.printed ? '' : ' Enter the package date to replace this estimate.'}</span>`;
+  if (!$('fDue')) return; $('eggL').hidden = $('fFood').value !== 'eggs'; const o = readForm(), d = due(o);
+  $('fDue').innerHTML = `<b>Replace by ${nice(d.date)}</b> <span class="${status(d.left)}">(${leftText(d.left)})</span><br><span class="sm">Based on ${esc(d.why)}.${o.printed ? "" : o.packed ? " A best-by date is better if there is one." : " Enter a best-by or packed date for a better answer."}${o.packed > today() ? ' <b class="past">The packed date is in the future, so it is not being used.</b>' : ''}</span>`;
   const t = textTags(o.name); FOODS[o.food].has.forEach(x => t.add(x)); (draft.tags || []).forEach(x => t.add(x)); const c = conflicts(t);
   $('fWarn').innerHTML = c.length ? `<p class="warn"><b class="past">Conflicts with your rules:</b> ${esc(c.join(', '))}</p>` : '';
 }
@@ -300,16 +303,19 @@ function recipe(id, serves) {
 function gs1(raw) {
   let s = raw.replace(/^\](d2|C1|Q3|e0)/, '').replace(/^\x1d/, ''); const out = {};
   if (/^\(\d{2,4}\)/.test(s)) { s.replace(/\((\d{2,4})\)([^(]*)/g, (_, a, v) => out[a] = v); }
-  else { const link = s.match(/\/01\/(\d{8,14})/); if (/^https?:/.test(s)) { if (!link) return null; out['01'] = link[1]; const q = s.match(/[?&](?:17|15)=(\d{6})/); const e = s.match(/[?&]17=(\d{6})/); if (e) out['17'] = e[1]; else if (q) out['15'] = q[1]; }
+  else { const link = s.match(/\/01\/(\d{8,14})/); if (/^https?:/.test(s)) { if (!link) return null; out['01'] = link[1]; const q = s.match(/[?&](?:17|15)=(\d{6})/); const e = s.match(/[?&]17=(\d{6})/); if (e) out['17'] = e[1]; else if (q) out['15'] = q[1]; const k = s.match(/[?&]13=(\d{6})/) || s.match(/[?&]11=(\d{6})/); if (k) out['13'] = k[1]; }
     else { if (!/^(01\d{14}|02\d{14})/.test(s) || s.length < 16) return null; let g = 0;
       while (s && g++ < 20) { const a2 = s.slice(0, 2), fixed = {'00':18,'01':14,'02':14,'11':6,'12':6,'13':6,'15':6,'16':6,'17':6,'20':2}[a2]; if (fixed) { out[a2] = s.slice(2, 2 + fixed); s = s.slice(2 + fixed); } else if (/^3[1-6]\d\d/.test(s)) s = s.slice(10); else { const e = s.indexOf('\x1d'); out[a2] = s.slice(2, e < 0 ? undefined : e); s = e < 0 ? '' : s.slice(e); } s = s.replace(/^\x1d/, ''); } } }
-  const gt = out['01'] || out['02']; if (!gt) return null; const y = out['17'] || out['15'] || out['16']; let date = null;
-  if (/^\d{6}$/.test(y || '')) { const yy = 2000 + +y.slice(0, 2), mm = +y.slice(2, 4), dd = +y.slice(4); const t = dd ? new Date(yy, mm - 1, dd) : new Date(yy, mm, 0); if (mm >= 1 && mm <= 12 && (!dd || t.getDate() === dd)) date = iso(t); }
-  return {code: gt.replace(/^0+(?=\d{12})/, ''), date};
+  const gt = out['01'] || out['02']; if (!gt) return null;
+  const read = y => { if (!/^\d{6}$/.test(y || '')) return null; const yy = 2000 + +y.slice(0, 2), mm = +y.slice(2, 4), dd = +y.slice(4), t = dd ? new Date(yy, mm - 1, dd) : new Date(yy, mm, 0); return mm >= 1 && mm <= 12 && (!dd || t.getDate() === dd) ? iso(t) : null; };
+  return {code: gt.replace(/^0+(?=\d{12})/, ''), date: read(out['17'] || out['15'] || out['16']), pack: read(out['13'] || out['11'])};
 }
 const checkOk = c => { const d = [...c].map(Number), k = d.pop(); return (10 - d.reverse().reduce((s, n, i) => s + n * (i % 2 ? 1 : 3), 0) % 10) % 10 === k; };
 function upcE(c) { const [n, a, b, x, d, e, f, k] = c; const m = f <= '2' ? a+b+f+'0000'+x+d+e : f === '3' ? a+b+x+'00000'+d+e : f === '4' ? a+b+x+d+'00000'+e : a+b+x+d+e+'0000'+f; return n + m + k; }
-function normal(raw, fmt = '') { const g = gs1(raw); if (g) return g; let c = raw.replace(/[\s-]/g, ''); if (/upc.?e/i.test(String(fmt)) && c.length === 8 && checkOk(upcE(c))) c = upcE(c); if (/^0\d{12}$/.test(c)) c = c.slice(1); return {code:c, date:null}; }
+function normal(raw, fmt = '') { const g = gs1(raw); if (g) return {...g, code:special(g.code)}; let c = raw.replace(/[\s-]/g, ''); if (/upc.?e/i.test(String(fmt)) && c.length === 8 && checkOk(upcE(c))) c = upcE(c); if (/^0\d{12}$/.test(c)) c = c.slice(1); return {code:special(c), date:null, pack:null}; }
+// Produce stickers become PLU4011. Labels a store prints for weighed food start with 2 and hold the price, so only the item part is kept.
+function special(c) { if (/^[89]?[34]\d{3}$/.test(c)) return 'PLU' + c; if (/^2\d{11}$/.test(c)) return 'W' + c.slice(0, 6); if (/^2\d{12}$/.test(c)) return 'W' + c.slice(0, 7); return c; }
+const codeText = c => c.startsWith('PLU') ? 'Produce number ' + c.slice(3) : c.startsWith('W') ? 'Store label ' + c.slice(1) : 'Barcode ' + c;
 let cam = null;
 function stopCam() { if (cam) { cam.stop = true; cam.stream?.getTracks().forEach(t => t.stop()); cam.reader?.reset?.(); cam = null; } }
 let zx; const zxing = () => zx ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'zxing.min.js'; s.onload = () => ok(window.ZXing); s.onerror = () => { zx = null; no(new Error('scanner')); }; document.head.append(s); });
@@ -318,7 +324,7 @@ async function native() { try { if (!('BarcodeDetector' in window)) return null;
 async function scan() {
   again = true;
   show('Scan a barcode', `<div id="cam" hidden><video playsinline muted></video></div><p id="camMsg" role="status">Starting the camera…</p><div class="row"><button class="b" data-act="codephoto">Use a photo instead</button><button class="b" data-act="add">No barcode</button></div>
-  <form id="codeF" class="row" style="margin-top:16px;flex-wrap:nowrap"><input id="codeIn" inputmode="numeric" placeholder="Or type the numbers" aria-label="Barcode numbers"><button class="b">Go</button></form>`);
+  <form id="codeF" class="row" style="margin-top:16px;flex-wrap:nowrap"><input id="codeIn" inputmode="numeric" placeholder="Type a barcode or produce number" aria-label="Barcode or produce number"><button class="b">Go</button></form>`);
   const c = cam = {stop:false};
   const fail = m => { if (cam === c && $('camMsg')) { $('cam').hidden = true; $('camMsg').textContent = m; } };
   if (!navigator.mediaDevices?.getUserMedia) return fail('Live scanning is not available here. Take a photo of the barcode or type its numbers.');
@@ -333,15 +339,17 @@ async function scan() {
 }
 async function onCode(raw, fmt) {
   stopCam(); try { navigator.vibrate?.(60); } catch {}
-  const {code, date} = normal(raw, fmt);
-  if (!/^\d{6,14}$/.test(code)) { toast('That code is not a food barcode. Try the striped one.'); return scan(); }
-  const known = docs['b-' + code], base = {barcode:code, ...(date ? {printed:date, src:'code'} : {})}, have = active().find(i => i.barcode === code);
+  const {code, date, pack} = normal(raw, fmt);
+  if (!/^(\d{6,14}|PLU\d{4,5}|W\d{6,7})$/.test(code)) { toast('That code is not a food barcode. Try the striped one.'); return scan(); }
+  const known = docs['b-' + code], base = {barcode:code, ...(date ? {printed:date, src:'code'} : {}), ...(pack ? {packed:pack} : {})}, have = active().find(i => i.barcode === code), fromCode = date || pack ? `The ${[date && 'expiration', pack && 'packed'].filter(Boolean).join(' and ')} date came from the barcode. ` : '';
   if (have) { draft = {...base}; return show(known?.name || have.name, `<p class="note">You already have this. The one on hand should be replaced by <b>${nice(have.d.date)}</b>.</p><div class="row"><button class="b go" data-act="another" data-v="${code}">Add another</button><button class="b" data-act="used" data-v="${esc(have.id)}">Used one</button><button class="b" data-act="scan">Scan something else</button></div>`); }
-  if (known) return itemForm({...base, name:known.name, food:known.food, loc:known.loc, tags:known.tags || [], ...(known.nut ? {nut:known.nut} : {}), known:true, msg: date ? 'The expiration date came from the barcode.' : ''});
-  show('Looking up ' + code, '<p role="status">Checking the product database…</p>'); draft = {token:code};
-  const p = await offLookup(code); if (draft?.token !== code || !$('dlg').open) return;
-  if (p) itemForm({...base, ...p, msg:(date ? 'The expiration date came from the barcode. ' : '') + 'Found in Open Food Facts, a volunteer database. Check that the name is right.' + (p.tags.length ? '' : ' It lists no allergens for this product, which does not mean it has none.')});
-  else itemForm({...base, msg:(date ? 'The expiration date came from the barcode. ' : '') + 'Name this one once and the app will know it on every later scan.'});
+  if (known) return itemForm({...base, name:known.name, food:known.food, loc:known.loc, tags:known.tags || [], ...(known.nut ? {nut:known.nut} : {}), known:true, msg:(fromCode + (code[0] === 'W' ? 'Stores choose these numbers themselves, so check the name if you shop in more than one.' : '')).trim()});
+  if (code.startsWith('PLU')) { const p = PLU[code.slice(-4)], org = code.length === 8 && code[3] === '9'; return itemForm(p ? {...base, name:(org ? 'Organic ' + p.name.toLowerCase() : p.name), food:p.food, loc:FOODS[p.food].loc, known:true, msg:'Found by its produce sticker number.'} : {...base, food:'otherfridge', msg:'That produce number is not in the app yet. Name it once and it will be remembered.'}); }
+  if (code[0] === 'W') return itemForm({...base, food:'otherfridge', msg:fromCode + 'This label was printed at the store for something weighed there, like meat, deli or cheese. Name it once and the app will know it next time, whatever the price.'});
+  show('Looking up ' + code, '<p role="status">Checking the product databases…</p>'); draft = {token:code};
+  const p = await offLookup(code) || await usdaLookup(code); if (draft?.token !== code || !$('dlg').open) return;
+  if (p) itemForm({...base, ...p, msg:fromCode + (p.usda ? 'Found in USDA FoodData Central.' : 'Found in Open Food Facts, a volunteer database.') + ' Check that the name is right.' + (p.tags.length ? '' : ' No allergens were found in its listing, which does not mean it has none.')});
+  else itemForm({...base, msg:fromCode + 'Name this one once and the app will know it on every later scan.'});
 }
 const OFFTAG = {'en:milk':'milk','en:gluten':'gluten','en:nuts':'nut','en:peanuts':'peanut','en:soybeans':'soy','en:eggs':'egg','en:fish':'fish','en:crustaceans':'shell','en:molluscs':'shell','en:sesame-seeds':'sesame'};
 async function offLookup(code) { // Works where the app is hosted on its own site; blocked inside Claude.
@@ -350,6 +358,16 @@ async function offLookup(code) { // Works where the app is hosted on its own sit
     const cat = (p.categories_tags || []).filter(x => x.startsWith('en:')).map(x => x.slice(3).replace(/-/g, ' ')).reverse(); let food = guessFood(nm); for (const c of cat) { if (food) break; food = guessFood(c); }
     food ||= 'otherpantry'; const u = p.nutriments || {}, per = x => { const v = +u[x + '_serving']; return u[x + '_serving'] != null && isFinite(v) ? v : null; }, nut = {kcal:per('energy-kcal'), carbs:per('carbohydrates'), na:per('sodium') == null ? null : per('sodium') * 1000, size:String(p.serving_size || '').slice(0, 40)}; const brand = (p.brands || '').split(',')[0].trim();
     return {name:[nm.toLowerCase().includes(brand.toLowerCase()) ? '' : brand, nm, p.quantity ? '(' + p.quantity + ')' : ''].filter(Boolean).join(' ').slice(0, 80), food, loc:FOODS[food].loc, ...(nut.kcal != null || nut.na != null ? {nut} : {}), tags:[...new Set([...(p.allergens_tags || []).map(x => OFFTAG[x]).filter(Boolean), ...textTags(p.ingredients_text_en || '')])]};
+  } catch { return null; }
+}
+
+// Second source: USDA's branded foods, through a small server that keeps the USDA key private.
+const USDA_URL = 'https://rkxzfzzjzrnkiyopbdke.supabase.co/functions/v1/pantry-upc';
+async function usdaLookup(code) {
+  if (window.claude?.use) return null;
+  try { const a = new AbortController(), t = setTimeout(() => a.abort(), 9000), r = await fetch(USDA_URL + '?upc=' + code, {signal:a.signal}); clearTimeout(t); if (!r.ok) return null; const p = await r.json(); if (!p?.name) return null;
+    const food = guessFood(p.name) || guessFood(p.category || '') || 'otherpantry', n = x => typeof x === 'number' && isFinite(x) ? x : null, nut = {kcal:n(p.kcal), carbs:n(p.carbs), na:n(p.sodium), size:String(p.serving || '').slice(0, 40)};
+    return {usda:true, name:[p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) ? p.brand : '', p.name, p.size ? '(' + p.size + ')' : ''].filter(Boolean).join(' ').slice(0, 80), food, loc:FOODS[food].loc, ...(nut.kcal != null || nut.na != null ? {nut} : {}), tags:[...textTags(p.ingredients || '')]};
   } catch { return null; }
 }
 
@@ -369,9 +387,9 @@ $('photo').addEventListener('change', async e => {
   } else if (ai && $('itemF')) {
     const mineD = draft; $('fDue').textContent = 'Reading the label…';
     try { const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85));
-      const j = await ai.json(`Today is ${today()}. This is a photo of a food package. Reply with JSON only: {"name": product name with brand or null, "date": the printed best-by, use-by, sell-by or expiration date as YYYY-MM-DD or null, "contains": text of any visible allergen "Contains" statement or null}. US packages write month first. If only month and year are printed, use the last day of that month. Use null for anything you cannot read clearly. Do not guess.`, {images:[blob]});
+      const j = await ai.json(`Today is ${today()}. This is a photo of a food package. Reply with JSON only: {"name": product name with brand or null, "date": the printed best-by, use-by, sell-by or expiration date as YYYY-MM-DD or null, "packed": the date after words like packed on, packaged or pack date, as YYYY-MM-DD or null, "contains": text of any visible allergen "Contains" statement or null}. US packages write month first. If only month and year are printed, use the last day of that month. Use null for anything you cannot read clearly. Do not guess.`, {images:[blob]});
       if (draft !== mineD || !$('itemF')) return; if (j?.name && !$('fName').value.trim()) { $('fName').value = String(j.name).slice(0, 80); autoFood(); }
-      if (j?.contains) draft.tags = [...textTags(j.contains)]; if (validDate(j?.date)) $('fDate').value = j.date; preview(); toast(validDate(j?.date) ? `Read as ${nice(j.date)}. Check it against the package.` : 'No date could be read. Type it in instead.');
+      if (j?.contains) draft.tags = [...textTags(j.contains)]; if (validDate(j?.date)) $('fDate').value = j.date; if (validDate(j?.packed)) $('fPack').value = j.packed; preview(); const got = validDate(j?.date) ? j.date : validDate(j?.packed) ? j.packed : ''; toast(got ? `Read as ${nice(got)}. Check it against the package.` : 'No date could be read. Type it in instead.');
     } catch (err) { if (draft === mineD) { preview(); toast(aiFail(err)); } }
   }
 });
@@ -397,7 +415,7 @@ const ACT = {
   item: v => itemSheet(v), edit: v => itemForm({id:v, ...docs[v]}), used: v => { useUp(v); close(); },
   del: v => { const old = docs[v]; put(v, null); close(); toast(`${old.name} deleted.`, 'Undo', () => put(v, old)); },
   opened: v => { put(v, {...docs[v], opened:today()}); itemSheet(v); },
-  move: (v, el) => { const i = {...docs[v]}, l = el.dataset.l; if (l === 'Z') { delete i.printed; delete i.src; i.base = today(); i.thawed = false; } else if (i.loc === 'Z') { delete i.printed; i.base = today(); i.thawed = true; } i.loc = l; put(v, i); itemSheet(v); },
+  move: (v, el) => { const i = {...docs[v]}, l = el.dataset.l; if (l === 'Z') { delete i.printed; delete i.packed; delete i.src; i.base = today(); i.thawed = false; } else if (i.loc === 'Z') { delete i.printed; delete i.packed; i.base = today(); i.thawed = true; } i.loc = l; put(v, i); itemSheet(v); },
   another: v => { const k = docs['b-' + v] || active().find(i => i.barcode === v); itemForm({...draft, name:k.name, food:k.food, loc:k.loc, tags:k.tags || [], ...(k.nut ? {nut:k.nut} : {}), known:true}); }, savedone: () => { if ($('itemF').reportValidity()) saveItem(true); },
   loc: v => { ui.loc = v; render(); }, meal: v => { ui.meal = ui.meal === v ? '' : v; render(); }, ready: () => { ui.ready = !ui.ready; render(); }, favs: () => { ui.favs = !ui.favs; render(); }, likesonly: () => setProfile({likesOnly:!profile().likesOnly}),
   diet: v => setProfile({diets:toggle(profile().diets, v)}), like: v => setProfile({likes:toggle(profile().likes, v)}), unavoid: v => setProfile({avoid:profile().avoid.filter(x => x !== v)}), gofood: () => { location.hash = 'my-food'; scrollTo(0, 0); },
@@ -417,7 +435,7 @@ const ACT = {
 };
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.type === 'checkbox') return; const v = el.dataset.v, a = el.dataset.act; ACT[a]?.(v, el); if (el.classList.contains('chip') && !el.isConnected) [...document.querySelectorAll(`[data-act="${a}"]`)].find(x => x.dataset.v === v)?.focus({preventScroll:true}); });
 document.addEventListener('change', e => { const t = e.target; if (t.dataset.act) ACT[t.dataset.act](t.dataset.v, t); if (t.id === 'avoidSel' && t.value) setProfile({avoid:[...new Set([...profile().avoid, t.value])]}); if (t.id === 'rCui') { ui.cuisine = t.value; render(); } if (t.id === 'leadSel') setProfile({lead:+t.value}); if (t.classList.contains('lim')) setProfile({[t.id]:+t.value}); if (t.id === 'noSalt') setProfile({noSalt:t.checked}); if (t.id === 'fFood') { draft.auto = false; $('fLoc').value = FOODS[t.value].loc; } if (t.closest('#itemF')) preview(); });
-document.addEventListener('input', e => { if (e.target.id === 'pq' || e.target.id === 'rq') render(); if (e.target.id === 'fName') { autoFood(); preview(); } });
+document.addEventListener('input', e => { if (e.target.id === 'pq' || e.target.id === 'rq') render(); if (e.target.id === 'fName') { autoFood(); preview(); } if (e.target.id === 'fJul') { const d = dayNumber(e.target.value.trim()); if (d && e.target.value.trim().length === 3) $('fPack').value = d; preview(); } });
 document.addEventListener('submit', e => { e.preventDefault(); const id = e.target.id;
   if (id === 'itemF') saveItem(); if (id === 'codeF') { const v = $('codeIn').value.trim(); if (v) onCode(v); }
   if (id === 'sForm') { const v = $('sNew').value.trim(); if (v) { addShop(v, guessFood(v)); $('sNew').value = ''; } }
@@ -426,7 +444,7 @@ document.addEventListener('submit', e => { e.preventDefault(); const id = e.targ
 addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (cam) { stopCam(); if ($('camMsg')) { $('cam').hidden = true; $('camMsg').innerHTML = 'The camera is paused. <button class="x" data-act="scan">Start it again</button>'; } } } else render(); });
 // Put an unfinished form back after the page updates.
-const FORMS = ['fName','fFood','fLoc','fDate','fQty','nName','nServes','nMins','nMeal','nIng','nSteps','pq','rq','sNew'];
+const FORMS = ['fName','fFood','fLoc','fDate','fPack','fQty','nName','nServes','nMins','nMeal','nIng','nSteps','pq','rq','sNew'];
 const start = s => { if (s?.ui) Object.assign(ui, s.ui); route(); boot(); if (s?.draft && s.vals?.fName !== undefined) { again = !!s.again; itemForm(s.draft); } else if (s?.vals?.nName !== undefined) ACT.newrecipe(); for (const k in s?.vals || {}) if ($(k)) $(k).value = s.vals[k]; preview(); };
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ui, again, draft, vals:Object.fromEntries(FORMS.filter(k => $(k)).map(k => [k, $(k).value]))}));
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});

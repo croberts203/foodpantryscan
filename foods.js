@@ -148,6 +148,16 @@ apples|Apples|Produce|F|21|28|240||||apple|#d9342b
 bananas|Bananas|Produce|P|3|3|60||||banana|#ffdf3d
 berries|Fresh berries|Produce|F||3|365||||strawberries,blueberries,raspberries,blackberries|#d32f4f
 oranges|Oranges|Produce|F|10|14|||||orange,clementines,orange juice,juice|#ff9a1f
+grapes|Grapes|Produce|F||5|240||||red grapes,green grapes|#7b3f8c
+pears|Pears|Produce|F|3|5|||||pear,bartlett pears|#c9cf5a
+peaches|Peaches, plums or nectarines|Produce|F|2|3|240||||peach,peaches,plum,plums,nectarine,nectarines,apricots|#f59a4a
+mangoes|Mangoes|Produce|F|3|4|240||||mango|#f7a62b
+pineapple|Pineapple|Produce|F|2|3|240|3|||pineapples|#f2cf3a
+melon|Melon|Produce|F|5|5|240|3|||watermelon,cantaloupe,honeydew,melons|#f0645a
+kiwi|Kiwi|Produce|F|3|5|||||kiwis,kiwifruit|#8fae3a
+asparagus|Asparagus|Produce|F||3|240||||asparagus spears|#6d9a45
+freshcorn|Corn on the cob|Produce|F||2|240||starch||ear corn,ears of corn|#ffd84a
+radishes|Radishes|Produce|F||10|||||radish|#d93a5c
 cilantro|Cilantro|Produce|F||5|||||coriander leaves|#4e9a3a
 parsley|Parsley|Produce|F||5|||||fresh herbs|#3f8a37
 freshbasil|Fresh basil|Produce|F||4|||||basil leaves|#3c8a3f
@@ -200,6 +210,25 @@ for (const row of FOOD_ROWS.trim().split('\n')) {
   const c = row.split('|').map(s => s.trim()), n = s => s ? +s : null, w = s => s ? s.split(/\s+/) : [];
   FOODS[c[0]] = {key:c[0], name:c[1], aisle:c[2], loc:c[3], days:{P:n(c[4]),F:n(c[5]),Z:n(c[6])}, open:n(c[7]), has:w(c[8]), may:w(c[9]), alias:c[10]?c[10].split(',').map(s=>s.trim()):[], color:c[11]||'#cbbfd0'};
 }
+
+// Produce sticker numbers (PLU codes). A leading 9 means organic.
+const PLU_ROWS = `bananas:4011 Bananas,4186 Small bananas,4237 Ripe bananas;plantains:4235 Plantains
+apples:4015 Red Delicious apples,4016 Large Red Delicious apples,4017 Granny Smith apples,4020 Golden Delicious apples,4129 Small Fuji apples,4131 Fuji apples,4133 Small Gala apples,4135 Gala apples,4128 Small Pink Lady apples,4130 Pink Lady apples,4152 McIntosh apples,3283 Honeycrisp apples
+lemon:4033 Small lemons,4053 Lemons;lime:4048 Limes;oranges:4012 Navel oranges,4013 Small navel oranges,3107 Navel oranges,4055 Mandarins
+avocado:4046 Small Hass avocados,4225 Hass avocados,4770 Extra large Hass avocados
+tomatoes:4064 Tomatoes,4063 Small tomatoes,4087 Roma tomatoes,4664 Tomatoes on the vine,4796 Cherry tomatoes,4799 Greenhouse tomatoes,4798 Small greenhouse tomatoes,4778 Yellow tomatoes
+bellpepper:4065 Green bell peppers,4681 Small green bell peppers,4088 Red bell peppers,4688 Red bell peppers,4689 Yellow bell peppers,4680 Yellow bell peppers,4682 Orange bell peppers,3121 Orange bell peppers;jalapeno:4693 Jalapeños,4709 Serrano peppers
+onion:4093 Yellow onions,4665 Small yellow onions,4663 White onions,4082 Red onions,4159 Vidalia onions,4166 Sweet onions,4662 Shallots;greenonion:4068 Green onions;garlic:4608 Garlic;ginger:4612 Ginger;leeks:4629 Leeks
+potatoes:4072 Russet potatoes,4073 Red potatoes,4083 White potatoes,4727 Yellow potatoes;sweetpotatoes:4074 Sweet potatoes,4091 Sweet potatoes,4816 Sweet potatoes,4817 Sweet potatoes
+carrots:4562 Carrots,4094 Bunched carrots;celery:4070 Celery;broccoli:4060 Broccoli,4548 Broccoli crowns;cauliflower:4079 Cauliflower,4572 Large cauliflower;cabbage:4069 Green cabbage,4554 Red cabbage,4555 Savoy cabbage
+cucumber:4062 Cucumbers,4593 English cucumbers;zucchini:4067 Zucchini,4782 Yellow squash;eggplant:4081 Eggplant;greenbeans:4066 Green beans;okra:4655 Okra
+lettuce:4061 Iceberg lettuce,4640 Romaine lettuce,4075 Red leaf lettuce,4076 Green leaf lettuce;spinach:4090 Spinach,4614 Collard greens,4627 Kale;mushrooms:4085 White mushrooms,4645 Mushrooms,4648 Cremini mushrooms,4650 Portabella mushrooms
+cilantro:4889 Cilantro;parsley:4899 Parsley,4901 Italian parsley;freshbasil:4885 Basil;mint:4896 Mint;dill:4891 Dill;radishes:4089 Radishes;asparagus:4080 Asparagus;freshcorn:4077 White corn,4078 Yellow corn,4590 Corn
+berries:4247 Strawberries,4250 Strawberries,4240 Blueberries,4054 Raspberries,4239 Blackberries;grapes:4022 Green grapes,4023 Red grapes;pears:4409 Bartlett pears,4416 Anjou pears,4026 Bosc pears
+peaches:4037 Peaches,4038 Peaches,4044 Peaches,4036 Nectarines,4378 Nectarines,4039 Black plums,4040 Black plums,4042 Red plums,3302 Apricots;mangoes:4051 Mangoes,4959 Mangoes;pineapple:4029 Pineapple,4430 Pineapple;kiwi:4030 Kiwi
+melon:4031 Seeded watermelon,4032 Seedless watermelon,4034 Honeydew,4049 Cantaloupe,4050 Cantaloupe`;
+const PLU = {};
+for (const g of PLU_ROWS.split(/[;\n]/)) { const [food, list] = g.trim().split(/:(.*)/); for (const x of list.split(',')) PLU[x.trim().slice(0, 4)] = {name:x.trim().slice(5), food}; }
 const AISLES = ['Produce','Meat & fish','Dairy & eggs','Bakery','Canned & jarred','Dry goods','Baking','Oils & condiments','Spices','Frozen','Snacks','Other'];
 
 // Diet rules. "no" hides a recipe containing any of these; "may" only asks for a label check.
