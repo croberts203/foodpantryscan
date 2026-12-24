@@ -150,13 +150,7 @@ function pkg(f, left, total, st) {
   const heap = kind === 'bowl' ? `<g fill="${c}" opacity="${left < 0 ? .35 : 1}"><circle cx="26" cy="38" r="13"/><circle cx="54" cy="38" r="13"/><circle cx="40" cy="27" r="13"/></g>` : '';
   return `<svg viewBox="0 0 80 88" aria-hidden="true"><clipPath id="${id}"><path d="${p}"/></clipPath><g style="stroke:${line}" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${heap}<path d="${p}" fill="light-dark(#fff,#3a2742)" style="fill:light-dark(#fff,#3a2742)"/><rect x="0" y="${top}" width="80" height="90" fill="${c}" stroke="none" clip-path="url(#${id})"/><path d="${p}"/>${extra}</g>${st === 'past' ? '<path d="M28 44l24 24M52 44L28 68" style="stroke:var(--red)" stroke-width="6" stroke-linecap="round"/>' : ''}</svg>`;
 }
-const GROUND = {American:'#e85d3a',Mexican:'#12857a',Italian:'#b8262b',Chinese:'#e0a416',Thai:'#7a3aa0',Indian:'#d9731a',Mediterranean:'#2467b0',Southern:'#8a4f2d',Japanese:'#c23b4b',Korean:'#1f6f8b',Vietnamese:'#3f8f4f',Filipino:'#d64f7a',French:'#3b4a9c',Spanish:'#c9501c',Greek:'#2f8fc4','Middle Eastern':'#9a6b1f',Caribbean:'#0f9a8a','Cajun & Creole':'#7d2f6b',African:'#b5541a',German:'#5a5f2a','British & Irish':'#2f6b47','Latin American':'#a83279'};
-function plate(r) {
-  let s = 7; for (const ch of r.name) s = (s * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const quiet = new Set(['Spices','Oils & condiments']), cs = r.ing.filter(i => i.food && !quiet.has(FOODS[i.food].aisle) && !['garlic','flour','sugar','bakingpowder','bakingsoda'].includes(i.food)).map(i => FOODS[i.food].color); if (!cs.length) cs.push('#e0a35a', '#7fae49');
-  let g = ''; for (let n = 0; n < 34; n++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * 47, c = cs[n < 12 ? n % Math.min(3, cs.length) : Math.floor(rnd() * cs.length)], z = n < 12 ? 17 : 6 + rnd() * 8; g += `<ellipse cx="${(160 + Math.cos(a) * d).toFixed(1)}" cy="${(100 + Math.sin(a) * d).toFixed(1)}" rx="${z.toFixed(1)}" ry="${(z * (.6 + rnd() * .4)).toFixed(1)}" fill="${c}" stroke="#2b1230" stroke-opacity=".22" transform="rotate(${Math.floor(rnd() * 180)} ${(160 + Math.cos(a) * d).toFixed(1)} ${(100 + Math.sin(a) * d).toFixed(1)})"/>`; }
-  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${GROUND[r.cuisine] || '#5b2a66'}" d="M0 0h320v200H0z"/><circle cx="164" cy="107" r="88" fill="#000" opacity=".18"/><circle cx="160" cy="100" r="88" fill="#fffdf7"/><circle cx="160" cy="100" r="67" fill="#f1e8da"/>${g}</svg>`;
-}
+const plate = dish; // pics.js
 
 /* ---------- views ---------- */
 const ui = {tab:'pantry', loc:'', meal:'', cuisine:'', ready:false, favs:false};
