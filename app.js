@@ -162,8 +162,9 @@ const credit = r => { const p = photoOf(r); return p ? `<p class="sm">Photo show
 const ui = {tab:'pantry', loc:'', meal:'', cuisine:'', ready:false, favs:false};
 const TABS = ['pantry','recipes','shopping','my-food'];
 const toList = () => { const y = $('rList').getBoundingClientRect().top + scrollY - (innerWidth < 900 ? 12 : 64); scrollTo(0, Math.max(0, y)); };
+const sub0 = s => s.replace(/[^a-z0-9-]/g, '');
 const cuiHash = c => c ? 'recipes/' + encodeURIComponent(c) : 'recipes';
-function route() { const [h, sub] = location.hash.slice(1).split('/'); ui.tab = TABS.includes(h) ? h : 'pantry'; let c = ''; try { c = decodeURIComponent(sub || ''); } catch {} if (h === 'recipes') { if (c !== ui.cuisine && ui.autoMeal) ui.meal = '', ui.autoMeal = false; ui.cuisine = c; } TABS.forEach(t => $('v-' + t).hidden = t !== ui.tab); document.querySelectorAll('nav a').forEach(a => a.hash === '#' + ui.tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); render(); }
+function route() { let [h, sub] = location.hash.slice(1).split('/'); const one = h === 'recipe' && sub; if (one) h = 'recipes', sub = ''; ui.tab = TABS.includes(h) ? h : 'pantry'; let c = ''; try { c = decodeURIComponent(sub || ''); } catch {} if (h === 'recipes') { if (c !== ui.cuisine && ui.autoMeal) ui.meal = '', ui.autoMeal = false; ui.cuisine = c; } TABS.forEach(t => $('v-' + t).hidden = t !== ui.tab); document.querySelectorAll('nav a').forEach(a => a.hash === '#' + ui.tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); render(); if (one && RECIPES.some(r => r.id === 'r-' + sub0(one))) { cur = null; recipe('r-' + sub0(one)); } }
 const chip = (act, val, on, text) => `<button class="chip" data-act="${act}" data-v="${esc(val)}" aria-pressed="${!!on}">${esc(text)}</button>`;
 function render() {
   if (mode === 'wait' && !pending.size) return;
