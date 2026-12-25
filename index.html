@@ -83,10 +83,10 @@ nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c928
 .rc strong{font:700 19px/1.15 Gabarito,sans-serif;margin-top:6px}.meter{height:7px;border-radius:9px;background:var(--line);overflow:hidden;display:block;width:100%}.meter i{display:block;height:100%;background:light-dark(#2b1230,#ffd23f)}
 </style>
 <main id="v-recipes" hidden><div class="band"><div class="w"><h1>What to cook</h1><p id="rSub"></p><div class="row"><button class="b go" id="aiBtn" data-act="ai" hidden>Invent a recipe from my pantry</button><button class="b" data-act="newrecipe">Add my own recipe</button><button class="b" data-act="gofood">Change my diet</button></div></div></div>
-<div class="w"><div class="tools"><div style="display:grid;gap:12px"><input id="rq" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"><div class="two"><select id="rCui" aria-label="Cuisine"><option value="">All cuisines</option></select><select id="rTime" aria-label="Longest cooking time"><option value="0">Any length</option><option value="15">15 min or less</option><option value="30">30 min or less</option><option value="45">45 min or less</option><option value="60">1 hour or less</option></select></div></div><div class="row" id="rChips"></div></div><p class="note" id="rPick" hidden style="margin-top:12px"></p><div id="rList"></div></div></main>
+<div class="w"><div class="tools"><div style="display:grid;gap:12px"><input id="rq" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"><div class="duo"><select id="rCui" aria-label="Cuisine"><option value="">All cuisines</option></select><select id="rTime" aria-label="Longest cooking time"><option value="0">Any length</option><option value="15">15 min or less</option><option value="30">30 min or less</option><option value="45">45 min or less</option><option value="60">1 hour or less</option></select></div></div><div class="row" id="rChips"></div></div><p class="note" id="rPick" hidden style="margin-top:12px"></p><div id="rList"></div></div></main>
 
 <style>
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two select{width:100%;margin:0;max-width:none;text-overflow:ellipsis}@media(min-width:900px){#v-recipes .tools{grid-template-columns:minmax(220px,520px) 1fr;align-items:end}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo select{width:100%;margin:0;max-width:none;text-overflow:ellipsis}@media(min-width:900px){#v-recipes .tools{grid-template-columns:minmax(220px,520px) 1fr;align-items:end}}
 .day{padding:18px 0 20px;border-bottom:1px solid var(--line)}.day h2 small{font:500 15px Figtree,sans-serif;margin-left:4px}.day h2::first-letter{text-transform:uppercase}.day>.b{margin-top:12px}
 .pl{display:flex;gap:12px;align-items:center;margin-top:12px}.pl .rc{flex:1;flex-direction:row;gap:14px;align-items:center}.pl .rc .pic{width:112px;flex:none;border-radius:14px}.pl .rc strong{display:block;margin:0 0 3px}
 @media(min-width:900px){#plList{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}}
@@ -122,13 +122,13 @@ dialog[open]{display:flex;flex-direction:column}dialog{border:0;border-radius:20
 <div id="toast" role="status" hidden></div><div id="timers" role="timer" hidden></div>
 <input id="restoreF" type="file" accept=".json,application/json" hidden aria-label="Backup file">
 <input id="photo" type="file" accept="image/*" capture="environment" hidden aria-label="Photo of a package">
-<script src="foods.js?v=26"></script>
-<script src="recipes2.js?v=26"></script>
-<script src="recipes.js?v=26"></script>
-<script src="nutrition.js?v=26"></script>
-<script src="pics.js?v=26"></script>
-<script src="photos.js?v=26"></script>
-<script src="pages.js?v=26"></script>
-<script src="app.js?v=26"></script>
+<script src="foods.js?v=27"></script>
+<script src="recipes2.js?v=27"></script>
+<script src="recipes.js?v=27"></script>
+<script src="nutrition.js?v=27"></script>
+<script src="pics.js?v=27"></script>
+<script src="photos.js?v=27"></script>
+<script src="pages.js?v=27"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
