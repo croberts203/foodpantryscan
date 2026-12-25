@@ -179,6 +179,15 @@ ricepaper|Rice paper wrappers|Dry goods|P|365|||180|starch|gluten|rice paper,spr
 puffpastry|Frozen puff pastry|Frozen|Z||2|90||gluten starch|milk egg soy|puff pastry|#e8bf7a
 phyllo|Frozen phyllo dough|Frozen|Z||5|90||gluten starch|milk egg soy|filo,fillo dough,phyllo|#efd9a4
 wontonwrappers|Wonton or egg roll wrappers|Frozen|F||5|60||gluten starch|egg soy|wonton wrappers,dumpling wrappers,egg roll wrappers,gyoza wrappers|#f0e2bd
+mascarpone|Mascarpone|Dairy & eggs|F|||30|5|milk|||#fbf4e2
+mussels|Fresh mussels|Meat & fish|F||2|90||shell|fish|mussel|#3b3f52
+squid|Squid (calamari)|Meat & fish|F||1|180||shell|fish|calamari,calamari rings|#ead9d6
+marshmallows|Marshmallows|Baking|P|180|||21|meat pork sugar||marshmallow,mini marshmallows|#fbeef2
+gelatin|Unflavored gelatin|Baking|P|720||||meat pork||gelatine,gelatin powder|#f0e6c8
+ladyfingers|Ladyfingers|Bakery|P|120|||14|gluten egg starch|milk soy|lady fingers,savoiardi|#efcf95
+chickpeaflour|Chickpea flour|Baking|P|180|||120|starch|gluten|besan,gram flour,garbanzo flour|#ecd489
+riceflour|Rice flour|Baking|P|365|||180|starch|gluten|white rice flour|#f7f4ec
+semolina|Semolina|Baking|P|240|||150|gluten starch||semolina flour,sooji,rava|#f1dca0
 whitewine|Dry white wine|Other|P|365|||3|alcohol||wine|#f2e3a0
 groundlamb|Ground lamb|Meat & fish|F||1|90||meat red||lamb mince|#a3523f
 lamb|Lamb stew meat|Meat & fish|F||3|120||meat red||lamb,lamb shoulder,lamb chops,leg of lamb|#94402f

@@ -248,6 +248,15 @@ const NUTRITION = {
   "puffpastry": [551,7.3,38.1,45.1,1.5,249,"18337"],
   "phyllo": [299,7.1,6,52.6,1.9,483,"18338"],
   "wontonwrappers": [291,9.8,1.5,57.9,1.8,572,"18368"],
+  "mascarpone": [429,4.8,44,4.8,0,57,""],
+  "mussels": [26,3.6,0.7,1.1,0,86,""],
+  "squid": [92,15.58,1.38,3.08,0,44,"15175"],
+  "marshmallows": [318,1.8,0.2,81.3,0.1,80,"19116"],
+  "gelatin": [335,85.6,0.1,0,0,196,"19177"],
+  "ladyfingers": [363,10.6,9.1,59.7,1,147,"18423"],
+  "chickpeaflour": [387,22.39,6.69,57.82,10.8,64,"16157"],
+  "riceflour": [366,5.95,1.42,80.13,2.4,0,"20061"],
+  "semolina": [360,12.68,1.05,72.83,3.9,1,"20066"],
   "piecrust": [457,6.16,26.07,48.62,2.5,409,"18334"],
   "coconutflakes": [660,6.88,64.53,23.65,16.3,37,"12108"],
   "cashews": [553,18.22,43.85,30.19,3.3,12,"12087"],
@@ -504,6 +513,15 @@ const GRAMS = {
   puffpastry: {"each":245},
   phyllo: {"sheet":19},
   wontonwrappers: {"each":8},
+  mascarpone: {"cup":227},
+  mussels: {"each":14},
+  squid: {"cup":150},
+  marshmallows: {"cup":50},
+  gelatin: {"cup":149},
+  ladyfingers: {"each":11},
+  chickpeaflour: {"cup":92},
+  riceflour: {"cup":158},
+  semolina: {"cup":167},
   piecrust: {"each":180},
   coconutflakes: {"cup":80},
   cashews: {"cup":130},
@@ -547,7 +565,7 @@ function nutrition(r) {
   const s = [0,0,0,0,0,0]; let salt = 0, approx = [];
   for (const i of r.ing) { if (i.opt) continue; if (!i.food) return null; const prep = (i.prep || '') + ' ' + (i.raw || ''); let a = i; if (i.raw) a = lineAmount(i.raw);
     const v = (i.food === 'chickenthighs' && /boneless/.test(prep) && NUTRITION['chickenthighs:boneless']) || (i.food === 'rice' && /cooked/.test(prep) && NUTRITION['rice:cooked']) || NUTRITION[i.food];
-    let g = gramsOf(i.food, a.n, a.unit, prep); if (!v || g == null) return null; if (/for frying/.test(prep)) g *= .1; if (/for shallow frying/.test(prep)) g *= .3; if (i.food === 'bakingsoda' && g > 40) g *= .03; if (OIL_EATEN[r.id] && FOODS[i.food].key.endsWith('oil')) g *= OIL_EATEN[r.id];
+    let g = gramsOf(i.food, a.n, a.unit, prep); if (!v || g == null) return null; if (/for frying/.test(prep)) g *= .1; if (/for the pot/.test(prep)) g *= .25; if (/for shallow frying/.test(prep)) g *= .3; if (i.food === 'bakingsoda' && g > 40) g *= .03; if (OIL_EATEN[r.id] && FOODS[i.food].key.endsWith('oil')) g *= OIL_EATEN[r.id];
     for (let k = 0; k < 6; k++) s[k] += v[k] * g / 100; if (i.food === 'salt') salt += v[5] * g / 100; if (!v[6] && i.food !== 'bayleaf') approx.push(FOODS[i.food].name); }
   const q = s.map(x => x / r.serves); return {kcal:Math.round(q[0]), protein:Math.round(q[1]), fat:Math.round(q[2]), carbs:Math.round(q[3]), fiber:Math.round(q[4]), sodium:Math.round(q[5] / 10) * 10, unsalted:Math.round((q[5] - salt / r.serves) / 10) * 10, approx};
 }
