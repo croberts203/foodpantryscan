@@ -43,6 +43,7 @@ const NUTRITION = {
   "pita": [275,9.1,1.2,55.7,2.2,536,"18041"],
   "pasta": [371,13.04,1.51,74.67,3.2,6,"20120"],
   "gfpasta": [357,7.46,2.08,79.26,11,3,"20091"],
+  "lasagnanoodles": [371,13.04,1.51,74.67,3.2,6,"20120"],
   "ramen": [440,10,17,62,2.5,800,""],
   "ricenoodles": [364,5.95,0.56,80.18,1.6,182,"20133"],
   "glassnoodles": [351,0.16,0.06,86.09,0.5,10,"16082"],
@@ -236,6 +237,17 @@ const NUTRITION = {
   "wwflour": [340,13.21,2.5,71.97,10.7,2,"20080"],
   "grahamcrackers": [430,6.69,10.6,77.66,3.4,459,"18173"],
   "popcorn": [387,12.94,4.54,77.78,14.5,8,"19034"],
+  "ribs": [194,10.8,16.4,0,0,57,""],
+  "chickenwings": [103,9.5,7,0,0,45,""],
+  "clams": [142,24.25,1.59,5.9,0,112,"15160"],
+  "condensedmilk": [321,7.91,8.7,54.4,0,127,"01095"],
+  "blackeyedpeas": [77,4.74,0.55,13.63,3.3,293,"16064"],
+  "nori": [300,35,3,43,33,500,""],
+  "masaharina": [363,8.46,3.69,76.59,6.4,5,"20017"],
+  "ricepaper": [340,3,0.5,80,1,500,""],
+  "puffpastry": [551,7.3,38.1,45.1,1.5,249,"18337"],
+  "phyllo": [299,7.1,6,52.6,1.9,483,"18338"],
+  "wontonwrappers": [291,9.8,1.5,57.9,1.8,572,"18368"],
   "piecrust": [457,6.16,26.07,48.62,2.5,409,"18334"],
   "coconutflakes": [660,6.88,64.53,23.65,16.3,37,"12108"],
   "cashews": [553,18.22,43.85,30.19,3.3,12,"12087"],
@@ -283,13 +295,14 @@ const GRAMS = {
   tofu: {"cup":252},
   oatmilk: {"cup":240},
   coconutmilk: {"cup":226,"can":382},
-  bread: {"slice":29},
+  bread: {"slice":29,"each":250,"cup":40},
   buns: {"each":44},
   flourtortillas: {"each":49},
   corntortillas: {"each":26},
   pita: {"each":60},
   pasta: {"cup":105},
   gfpasta: {"cup":105},
+  lasagnanoodles: {"each":20},
   glassnoodles: {"cup":140},
   rice: {"cup":185},
   brownrice: {"cup":185},
@@ -480,6 +493,17 @@ const GRAMS = {
   wwflour: {"cup":120},
   grahamcrackers: {"cup":84,"each":14},
   popcorn: {"cup":8},
+  ribs: {"each":900},
+  chickenwings: {"each":90},
+  clams: {"can":184,"cup":160},
+  condensedmilk: {"can":397,"cup":306},
+  blackeyedpeas: {"can":255,"cup":240},
+  nori: {"sheet":2.5},
+  masaharina: {"cup":114},
+  ricepaper: {"each":10},
+  puffpastry: {"each":245},
+  phyllo: {"sheet":19},
+  wontonwrappers: {"each":8},
   piecrust: {"each":180},
   coconutflakes: {"cup":80},
   cashews: {"cup":130},
@@ -509,7 +533,7 @@ function gramsOf(food, n, unit, prep = '') {
   if (food === 'rice' && /cooked/.test(prep)) return n * 158;
   if (/with (some )?liquid/.test(prep) && unit === 'can') return n * 425;
   if (food === 'almonds' && /sliced/.test(prep)) return n * 92;
-  if (w) return n * w; const u = unit || 'each';
+  if (w) return n * w; const u = unit || 'each'; if (u === 'pinch') return n * .3;
   if (g[u] != null) return n * g[u]; if (u === 'large' && g.each != null) return n * g.each;
   if (g.cup != null && (u === 'tbsp' || u === 'tsp')) return n * g.cup / (u === 'tbsp' ? 16 : 48);
   return null;
@@ -523,7 +547,7 @@ function nutrition(r) {
   const s = [0,0,0,0,0,0]; let salt = 0, approx = [];
   for (const i of r.ing) { if (i.opt) continue; if (!i.food) return null; const prep = (i.prep || '') + ' ' + (i.raw || ''); let a = i; if (i.raw) a = lineAmount(i.raw);
     const v = (i.food === 'chickenthighs' && /boneless/.test(prep) && NUTRITION['chickenthighs:boneless']) || (i.food === 'rice' && /cooked/.test(prep) && NUTRITION['rice:cooked']) || NUTRITION[i.food];
-    let g = gramsOf(i.food, a.n, a.unit, prep); if (!v || g == null) return null; if (OIL_EATEN[r.id] && FOODS[i.food].key.endsWith('oil')) g *= OIL_EATEN[r.id];
+    let g = gramsOf(i.food, a.n, a.unit, prep); if (!v || g == null) return null; if (/for frying/.test(prep)) g *= .1; if (/for shallow frying/.test(prep)) g *= .3; if (i.food === 'bakingsoda' && g > 40) g *= .03; if (OIL_EATEN[r.id] && FOODS[i.food].key.endsWith('oil')) g *= OIL_EATEN[r.id];
     for (let k = 0; k < 6; k++) s[k] += v[k] * g / 100; if (i.food === 'salt') salt += v[5] * g / 100; if (!v[6] && i.food !== 'bayleaf') approx.push(FOODS[i.food].name); }
   const q = s.map(x => x / r.serves); return {kcal:Math.round(q[0]), protein:Math.round(q[1]), fat:Math.round(q[2]), carbs:Math.round(q[3]), fiber:Math.round(q[4]), sodium:Math.round(q[5] / 10) * 10, unsalted:Math.round((q[5] - salt / r.serves) / 10) * 10, approx};
 }

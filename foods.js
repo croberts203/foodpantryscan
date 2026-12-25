@@ -168,6 +168,17 @@ sesameseeds|Sesame seeds|Spices|P|180|365|365|90|sesame|||#efe0bd
 raisins|Raisins or dried fruit|Snacks|P|270|||180|||raisins,dried cranberries,dried fruit,prunes|#5a2b3a
 coffee|Coffee|Other|P|90|||30|||ground coffee,coffee beans|#4a2c1c
 tea|Tea|Other|P|540||||||tea bags|#9c6b2e
+ribs|Pork ribs|Meat & fish|F||3|120||meat pork red||spareribs,baby back ribs,pork ribs|#b5563c
+chickenwings|Chicken wings|Meat & fish|F||1|270||meat poultry||wings,chicken wing|#e0a565
+clams|Canned clams|Canned & jarred|P|365|||3|shell||clams,chopped clams|#e6d3b8
+condensedmilk|Sweetened condensed milk|Canned & jarred|P|365|||4|milk sugar||condensed milk,sweetened condensed milk|#f5e4bd
+blackeyedpeas|Black-eyed peas (canned)|Canned & jarred|P|730|||3|starch||black eyed peas,cowpeas|#d9c39a
+nori|Nori seaweed|Dry goods|P|180|||60|||sushi seaweed,seaweed sheets,nori sheets|#24452f
+masaharina|Masa harina|Baking|P|180|||120|starch|gluten|masa,corn masa flour|#eddca0
+ricepaper|Rice paper wrappers|Dry goods|P|365|||180|starch|gluten|rice paper,spring roll wrappers|#f4f0e6
+puffpastry|Frozen puff pastry|Frozen|Z||2|90||gluten starch|milk egg soy|puff pastry|#e8bf7a
+phyllo|Frozen phyllo dough|Frozen|Z||5|90||gluten starch|milk egg soy|filo,fillo dough,phyllo|#efd9a4
+wontonwrappers|Wonton or egg roll wrappers|Frozen|F||5|60||gluten starch|egg soy|wonton wrappers,dumpling wrappers,egg roll wrappers,gyoza wrappers|#f0e2bd
 whitewine|Dry white wine|Other|P|365|||3|alcohol||wine|#f2e3a0
 groundlamb|Ground lamb|Meat & fish|F||1|90||meat red||lamb mince|#a3523f
 lamb|Lamb stew meat|Meat & fish|F||3|120||meat red||lamb,lamb shoulder,lamb chops,leg of lamb|#94402f
