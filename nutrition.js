@@ -567,7 +567,7 @@ function nutrition(r) {
   const s = [0,0,0,0,0,0]; let salt = 0, approx = [];
   for (const i of r.ing) { if (i.opt) continue; if (!i.food) return null; const prep = (i.prep || '') + ' ' + (i.raw || ''); let a = i; if (i.raw) a = lineAmount(i.raw);
     const v = (i.food === 'chickenthighs' && /boneless/.test(prep) && NUTRITION['chickenthighs:boneless']) || (i.food === 'rice' && /cooked/.test(prep) && NUTRITION['rice:cooked']) || NUTRITION[i.food];
-    let g = gramsOf(i.food, a.n, a.unit, prep); if (!v || g == null) return null; if (/for frying/.test(prep)) g *= .1; if (/for the pot/.test(prep)) g *= .25; if (/for shallow frying/.test(prep)) g *= .3; if (i.food === 'bakingsoda' && g > 40) g *= .03; if (OIL_EATEN[r.id] && FOODS[i.food].key.endsWith('oil')) g *= OIL_EATEN[r.id];
+    let g = gramsOf(i.food, a.n, a.unit, prep); if (!v || g == null) return null; if (/for frying/.test(prep)) g *= .1; if (/for the cure/.test(prep)) g *= .15; if (/for the pot/.test(prep)) g *= .25; if (/for shallow frying/.test(prep)) g *= .3; if (i.food === 'bakingsoda' && g > 40) g *= .03; if (OIL_EATEN[r.id] && FOODS[i.food].key.endsWith('oil')) g *= OIL_EATEN[r.id];
     for (let k = 0; k < 6; k++) s[k] += v[k] * g / 100; if (i.food === 'salt') salt += v[5] * g / 100; if (!v[6] && i.food !== 'bayleaf') approx.push(FOODS[i.food].name); }
   const q = s.map(x => x / r.serves); return {kcal:Math.round(q[0]), protein:Math.round(q[1]), fat:Math.round(q[2]), carbs:Math.round(q[3]), fiber:Math.round(q[4]), sodium:Math.round(q[5] / 10) * 10, unsalted:Math.round((q[5] - salt / r.serves) / 10) * 10, approx};
 }
