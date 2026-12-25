@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Food Pantry Scan</title>
-<meta name="claude:search" content="Food Pantry Scan, a home pantry and recipe app. Scan barcodes to add food, see when each item should be replaced on illustrated shelves, get an automatic shopping list, and browse recipes from 22 cuisines filtered to your diet, allergies, sodium and carb limits and favorite foods. Yellow and plum look with drawn jars, cans and plates. Also: food inventory, expiration tracker, grocery list, cookbook.">
+<meta name="claude:search" content="Food Pantry Scan, a home pantry and recipe app. Scan barcodes to add food, see when each item should be replaced on illustrated shelves, get an automatic shopping list, and browse recipes from 31 cuisines filtered to your diet, allergies, sodium and carb limits and favorite foods. Yellow and plum look with drawn jars, cans and plates. Also: food inventory, expiration tracker, grocery list, cookbook.">
 <meta name="description" content="Scan groceries, know when to replace them, and cook from more than 7,300 recipes that fit your diet.">
 <link rel="canonical" href="https://foodpantryscan.com/">
 <meta property="og:title" content="Food Pantry Scan">
@@ -37,7 +37,7 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9p
 </head>
 <body>
 <style>
-nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 nav a{display:grid;justify-items:center;gap:2px;padding:9px 2px 8px;color:var(--soft);text-decoration:none;font-weight:600;font-size:13px;position:relative}nav a[aria-current]{color:var(--ink)}nav a[aria-current]::before{content:"";position:absolute;top:-2px;width:56px;height:4px;background:var(--red);border-radius:0 0 4px 4px}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c9281a,#ff8a78);color:light-dark(#fff,#2b1230);border-radius:99px;min-width:19px;padding:0 5px;font-size:13px;line-height:19px;text-align:center}
@@ -55,6 +55,7 @@ nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c928
 <nav aria-label="Sections">
 <a href="#pantry"><svg viewBox="0 0 24 24"><path d="M3 11h18M3 21h18M6 11V5h5v6M14 11V7h4v4M7 21v-6h4v6M15 21v-5h3v5"/></svg>Pantry<b id="nPantry" hidden></b></a>
 <a href="#recipes"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Recipes</a>
+<a href="#plan"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14.5h3M13.5 14.5H16"/></svg>Plan</a>
 <a href="#shopping"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01"/></svg>Shopping<b id="nShop" hidden></b></a>
 <a href="#my-food"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>My food</a>
 </nav>
@@ -82,7 +83,20 @@ nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c928
 .rc strong{font:700 19px/1.15 Gabarito,sans-serif;margin-top:6px}.meter{height:7px;border-radius:9px;background:var(--line);overflow:hidden;display:block;width:100%}.meter i{display:block;height:100%;background:light-dark(#2b1230,#ffd23f)}
 </style>
 <main id="v-recipes" hidden><div class="band"><div class="w"><h1>What to cook</h1><p id="rSub"></p><div class="row"><button class="b go" id="aiBtn" data-act="ai" hidden>Invent a recipe from my pantry</button><button class="b" data-act="newrecipe">Add my own recipe</button><button class="b" data-act="gofood">Change my diet</button></div></div></div>
-<div class="w"><div class="tools"><div style="display:grid;gap:12px"><input id="rq" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"><select id="rCui" aria-label="Cuisine"><option value="">All cuisines</option></select></div><div class="row" id="rChips"></div></div><div id="rList"></div></div></main>
+<div class="w"><div class="tools"><div style="display:grid;gap:12px"><input id="rq" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"><div class="two"><select id="rCui" aria-label="Cuisine"><option value="">All cuisines</option></select><select id="rTime" aria-label="Longest cooking time"><option value="0">Any length</option><option value="15">15 min or less</option><option value="30">30 min or less</option><option value="45">45 min or less</option><option value="60">1 hour or less</option></select></div></div><div class="row" id="rChips"></div></div><p class="note" id="rPick" hidden style="margin-top:12px"></p><div id="rList"></div></div></main>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two select{width:100%;margin:0;max-width:none;text-overflow:ellipsis}@media(min-width:900px){#v-recipes .tools{grid-template-columns:minmax(220px,520px) 1fr;align-items:end}}
+.day{padding:18px 0 20px;border-bottom:1px solid var(--line)}.day h2 small{font:500 15px Figtree,sans-serif;margin-left:4px}.day h2::first-letter{text-transform:uppercase}.day>.b{margin-top:12px}
+.pl{display:flex;gap:12px;align-items:center;margin-top:12px}.pl .rc{flex:1;flex-direction:row;gap:14px;align-items:center}.pl .rc .pic{width:112px;flex:none;border-radius:14px}.pl .rc strong{display:block;margin:0 0 3px}
+@media(min-width:900px){#plList{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}}
+#timers{position:fixed;z-index:21;top:10px;left:50%;translate:-50% 0;display:grid;gap:8px;width:min(420px,calc(100vw - 24px))}#timers[hidden]{display:none}#timers div{display:flex;gap:12px;align-items:center;background:#2b1230;color:#fff;border:1px solid #6b5570;border-radius:14px;padding:6px 6px 6px 16px}#timers b{font:700 21px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}#timers span{flex:1;font-size:14px;line-height:1.25}#timers button{border:0;background:#ffffff24;color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-weight:700}#timers .up{background:#ffd23f;color:#2b1230}#timers .up button{background:#2b1230}
+dialog #timers{position:sticky;translate:none;left:0;top:8px;width:auto;margin:0 20px 8px;order:-1}
+.big{font-size:clamp(20px,4.6vw,25px);line-height:1.45;margin-bottom:20px}
+@media print{body{padding:0}body>*:not(dialog){display:none!important}dialog[open]{position:absolute;inset:0 0 auto 0;margin:0;animation:none;transform:none;translate:none;width:auto;height:auto;max-width:none;max-height:none;overflow:visible;color:#000;background:#fff}dialog .noprint,dialog .cl,dialog #timers,dialog #toast,dialog .list small,dialog [data-act]{display:none!important}dialog::backdrop{background:none}.db h2{margin-top:10px}}
+</style>
+<main id="v-plan" hidden><div class="band"><div class="w"><h1>This week</h1><p id="plSub"></p><div class="row" id="plBtns"></div></div></div>
+<div class="w"><div id="plList"></div></div></main>
 
 <style>
 .list{list-style:none;margin:6px 0 22px;padding:0}.list li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.list label{flex:1;display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.list .done{text-decoration:line-through;color:var(--soft)}.list small{display:block}
@@ -93,9 +107,9 @@ nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c928
 
 <main id="v-my-food" hidden><div class="band"><div class="w"><h1>My food</h1><p>Recipes that break a rule you set here disappear from the app. Diet and allergy checks use each recipe’s ingredient list.</p></div></div><div class="w" id="mBody" style="padding-top:22px"></div></main>
 
-<style>.bl{border-top:2px solid var(--line);margin-top:40px;padding:30px 0 34px}.bl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:16px 0 20px}.bl .g a{color:inherit;text-decoration:none;font:700 18px/1.2 Gabarito,sans-serif}.bl .g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:9px;background:var(--sunk)}.bl a.b{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bl a.b.go{color:var(--btnink)}</style><section class="bl"><div class="w"><h2>From the blog</h2><div class="g"><a href="blog/one-hour-pantry-reset/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/500px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg" alt="" loading="lazy" class="">Reset your pantry in one hour</a><a href="blog/seven-pantry-dinners/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Healthy_Spaghetti_bolognese_-_49859910097.jpg/500px-Healthy_Spaghetti_bolognese_-_49859910097.jpg" alt="" loading="lazy" class="">Seven pantry dinners, one shopping trip</a><a href="blog/what-food-dates-mean/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Healthy_Cereal_with_Berries.jpg/500px-Healthy_Cereal_with_Berries.jpg" alt="" loading="lazy" class="">What the date on the package really means</a></div><div class="row"><a class="b go" href="blog/#join">Get the free Pantry Pack</a><a class="b" href="blog/">Read the blog</a><a class="b" href="privacy.html">Privacy</a></div></div></section>
+<style>.bl{border-top:2px solid var(--line);margin-top:40px;padding:30px 0 34px}.bl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:16px 0 20px}.bl .g a{color:inherit;text-decoration:none;font:700 18px/1.2 Gabarito,sans-serif}.bl .g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:9px;background:var(--sunk)}.bl a.b{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bl a.b.go{color:var(--btnink)}</style><section class="bl"><div class="w"><h2>From the blog</h2><div class="g"><a href="blog/one-hour-pantry-reset/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/500px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg" alt="" loading="lazy" class="">Reset your pantry in one hour</a><a href="blog/seven-pantry-dinners/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Healthy_Spaghetti_bolognese_-_49859910097.jpg/500px-Healthy_Spaghetti_bolognese_-_49859910097.jpg" alt="" loading="lazy" class="">Seven pantry dinners, one shopping trip</a><a href="blog/what-food-dates-mean/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Healthy_Cereal_with_Berries.jpg/500px-Healthy_Cereal_with_Berries.jpg" alt="" loading="lazy" class="">What the date on the package really means</a></div><div class="row"><a class="b go" href="blog/#join">Get the free Pantry Pack</a><a class="b" href="blog/">Read the blog</a><a class="b" href="recipes/">Recipes by cuisine</a><a class="b" href="privacy.html">Privacy</a></div></div></section>
 <style>
-dialog{border:0;border-radius:20px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#1c1020b0}
+dialog[open]{display:flex;flex-direction:column}dialog{border:0;border-radius:20px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#1c1020b0}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:20px 20px 0}.db{padding:14px 20px 22px}.cl{border:0;background:var(--sunk);border-radius:99px;min-width:44px;height:44px;font-size:22px;line-height:1}
 .f{display:grid;gap:4px;margin-bottom:13px;font-weight:600}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media(max-width:345px){.g2{grid-template-columns:minmax(0,1fr)}}
 .note{background:var(--sunk);border-radius:12px;padding:12px 14px;margin:0 0 14px}.warn{border:2px solid var(--red);border-radius:12px;padding:11px 14px;margin:0 0 14px}
@@ -105,15 +119,16 @@ dialog{border:0;border-radius:20px;background:var(--panel);color:var(--ink);padd
 #toast{position:fixed;z-index:20;left:50%;bottom:96px;translate:-50% 0;background:#2b1230;color:#fff;border-radius:14px;padding:11px 18px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 24px);border:1px solid #6b5570}#toast button{border:0;background:none;color:#ffd23f;font-weight:700;min-height:32px}
 </style>
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button class="cl" data-act="close" aria-label="Close">×</button></div><div class="db" id="dB"></div></dialog>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" hidden></div><div id="timers" role="timer" hidden></div>
 <input id="restoreF" type="file" accept=".json,application/json" hidden aria-label="Backup file">
 <input id="photo" type="file" accept="image/*" capture="environment" hidden aria-label="Photo of a package">
-<script src="foods.js?v=25"></script>
-<script src="recipes2.js?v=25"></script>
-<script src="recipes.js?v=25"></script>
-<script src="nutrition.js?v=25"></script>
-<script src="pics.js?v=25"></script>
-<script src="photos.js?v=25"></script>
-<script src="app.js?v=25"></script>
+<script src="foods.js?v=26"></script>
+<script src="recipes2.js?v=26"></script>
+<script src="recipes.js?v=26"></script>
+<script src="nutrition.js?v=26"></script>
+<script src="pics.js?v=26"></script>
+<script src="photos.js?v=26"></script>
+<script src="pages.js?v=26"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
