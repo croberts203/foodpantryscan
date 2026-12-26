@@ -16,7 +16,7 @@
   }
  ],
  "short_name": "Pantry Scan",
- "description": "Scan groceries, know when to replace them, and cook from more than 7,400 recipes that fit your diet.",
+ "description": "Scan groceries, know when to replace them, and cook from more than 7,500 recipes that fit your diet.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
