@@ -347,7 +347,7 @@ function stepTimes(t) { const out = [], re = /(\d+(?:\.\d+)?)(?: to (\d+(?:\.\d+
 const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
 // The screen stays on while a recipe or its steps are open. Phones drop this when the page is hidden, so it is asked for again on return.
 const cooking = () => $('dlg').open && !!$('dlg').dataset.rec && !document.hidden; let asking = false;
-const awakeNote = () => { const e = $('awk'); if (e) { e.hidden = asking; e.textContent = lock ? 'Your screen stays on while this recipe is open.' : 'Your screen may turn off while you cook. Turning off battery saver can help.'; } };
+const awakeNote = () => { const e = $('awk'); if (e) { e.hidden = asking; e.textContent = lock ? 'Your screen stays on while this recipe is open.' : (window.claude ? 'Your screen may turn off here. To keep it on, open this recipe at foodpantryscan.com.' : 'Your screen may turn off while you cook. Turning off battery saver can help.'); } };
 async function awake() {
   if (!cooking()) { const l = lock; lock = null; if (l) l.release().catch(() => {}); return; }
   if (lock || asking) return awakeNote();
