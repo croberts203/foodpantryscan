@@ -34,11 +34,11 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9p
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>.algs+h2,.algs+*{margin-top:14px}.algs p{margin:0 0 4px}.alg{margin:0 0 12px;padding-left:20px}</style>
+<style>.algs+h2,.algs+*{margin-top:14px}.algs p{margin:0 0 4px}.alg{margin:0 0 12px;padding-left:20px}.ordb{display:grid;justify-items:center}.amz{text-decoration:none;font-size:15px;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center}a.b[href="#order"]{display:inline-flex;align-items:center}@media(min-width:600px){.ordb{display:flex;gap:6px;align-items:center}}a.b:not(.go){color:var(--ink)}#oList h3{margin:12px 0 2px}#oList h2+.two h3:first-child{margin-top:12px}@media(max-width:359px){nav a{font-size:10px}}@media(min-width:900px) and (max-width:1339px){nav{gap:0}nav a{padding:12px 9px;font-size:15px}nav a svg{display:none}}@media(min-width:900px) and (max-width:999px){nav{justify-content:flex-start;padding-left:232px}.blogl{display:none!important}}</style>
 </head>
 <body>
 <style>
-nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 nav a{display:grid;justify-items:center;gap:2px;padding:9px 2px 8px;color:var(--soft);text-decoration:none;font-weight:600;font-size:13px;position:relative}nav a[aria-current]{color:var(--ink)}nav a[aria-current]::before{content:"";position:absolute;top:-2px;width:56px;height:4px;background:var(--red);border-radius:0 0 4px 4px}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c9281a,#ff8a78);color:light-dark(#fff,#2b1230);border-radius:99px;min-width:19px;padding:0 5px;font-size:13px;line-height:19px;text-align:center}
@@ -58,6 +58,7 @@ nav b{position:absolute;top:4px;left:calc(50% + 8px);background:light-dark(#c928
 <a href="#recipes"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Recipes</a>
 <a href="#plan"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14.5h3M13.5 14.5H16"/></svg>Plan</a>
 <a href="#shopping"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01"/></svg>Shopping<b id="nShop" hidden></b></a>
+<a href="#order"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg>Order</a>
 <a href="#my-food"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>My food</a>
 </nav>
 
@@ -110,6 +111,8 @@ dialog #timers{position:sticky;translate:none;left:0;top:8px;width:auto;margin:0
 <main id="v-shopping" hidden><div class="band"><div class="w"><h1>Shopping list</h1><p id="sSub"></p><form class="row" id="sForm" style="max-width:560px;flex-wrap:nowrap"><input id="sNew" placeholder="Add something" aria-label="Add something" maxlength="80"><button class="b go">Add</button></form></div></div>
 <div class="w" style="padding-top:18px"><div id="sList"></div></div></main>
 
+<main id="v-order" hidden><div class="band"><div class="w"><h1>Order from Amazon</h1><p id="oSub"></p></div></div>
+<div class="w" style="padding-top:18px"><div id="oList"></div></div></main>
 <main id="v-my-food" hidden><div class="band"><div class="w"><h1>My food</h1><p>Recipes that break a rule you set here disappear from the app. Diet and allergy checks use each recipe’s ingredient list.</p></div></div><div class="w" id="mBody" style="padding-top:22px"></div></main>
 
 <style>.bl{border-top:2px solid var(--line);margin-top:40px;padding:30px 0 34px}.bl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:16px 0 20px}.bl .g a{color:inherit;text-decoration:none;font:700 18px/1.2 Gabarito,sans-serif}.bl .g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:9px;background:var(--sunk)}.bl a.b{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bl a.b.go{color:var(--btnink)}</style><section class="bl"><div class="w"><h2>From the blog</h2><div class="g"><a href="blog/one-hour-pantry-reset/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/500px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg" alt="" loading="lazy" class="">Reset your pantry in one hour</a><a href="blog/seven-pantry-dinners/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Healthy_Spaghetti_bolognese_-_49859910097.jpg/500px-Healthy_Spaghetti_bolognese_-_49859910097.jpg" alt="" loading="lazy" class="">Seven pantry dinners, one shopping trip</a><a href="blog/what-food-dates-mean/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Healthy_Cereal_with_Berries.jpg/500px-Healthy_Cereal_with_Berries.jpg" alt="" loading="lazy" class="">What the date on the package really means</a></div><div class="row"><a class="b go" href="blog/#join">Get the free Pantry Pack</a><a class="b" href="blog/">Read the blog</a><a class="b" href="recipes/">Recipes by cuisine</a><a class="b" href="privacy.html">Privacy</a></div></div></section>
@@ -127,13 +130,13 @@ dialog[open]{display:flex;flex-direction:column}dialog{border:0;border-radius:20
 <div id="toast" role="status" hidden></div><div id="timers" role="timer" hidden></div>
 <input id="restoreF" type="file" accept=".json,application/json" hidden aria-label="Backup file">
 <input id="photo" type="file" accept="image/*" capture="environment" hidden aria-label="Photo of a package">
-<script src="foods.js?v=33"></script>
-<script src="recipes2.js?v=33"></script>
-<script src="recipes.js?v=33"></script>
-<script src="nutrition.js?v=33"></script>
-<script src="pics.js?v=33"></script>
-<script src="photos.js?v=33"></script>
-<script src="pages.js?v=33"></script>
-<script src="app.js?v=33"></script>
+<script src="foods.js?v=34"></script>
+<script src="recipes2.js?v=34"></script>
+<script src="recipes.js?v=34"></script>
+<script src="nutrition.js?v=34"></script>
+<script src="pics.js?v=34"></script>
+<script src="photos.js?v=34"></script>
+<script src="pages.js?v=34"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>

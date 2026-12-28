@@ -163,7 +163,7 @@ const credit = r => { const p = photoOf(r); return p?.lic === 'AI' ? '<p class="
 
 /* ---------- views ---------- */
 const ui = {tab:'pantry', loc:'', cuisine:'', ready:false, favs:false, time:0, planDay:''};
-const TABS = ['pantry','recipes','plan','shopping','my-food'];
+const TABS = ['pantry','recipes','plan','shopping','order','my-food'];
 const toList = () => { const y = $('rList').getBoundingClientRect().top + scrollY - (innerWidth < 900 ? 12 : 64); scrollTo(0, Math.max(0, y)); };
 const sub0 = s => s.replace(/[^a-z0-9-]/g, '');
 const cuiHash = c => c ? 'recipes/' + encodeURIComponent(c) : 'recipes';
@@ -174,7 +174,7 @@ function render() {
   document.documentElement.classList.toggle('bigtext', profile().big);
   const items = active(), shop = shopping(), due7 = items.filter(i => i.d.left <= 7).length;
   $('nPantry').hidden = !due7; $('nPantry').textContent = due7; const open = shop.filter(s => !s.cart).length; $('nShop').hidden = !open; $('nShop').textContent = open;
-  ({pantry: () => vPantry(items), recipes: vRecipes, plan: vPlan, shopping: () => vShopping(shop), 'my-food': vMy})[ui.tab]();
+  ({pantry: () => vPantry(items), recipes: vRecipes, plan: vPlan, shopping: () => vShopping(shop), order: () => vOrder(shop), 'my-food': vMy})[ui.tab]();
 }
 const welcome = () => { const seen = new Set(), l = RECIPES.filter(r => r.meal === 'Dinner' && photoOf(r) && !PHOTO_FAR.has(r.id.slice(2)) && fit(r).ok && !seen.has(r.cuisine) && seen.add(r.cuisine)).slice(0, 8); return l.length ? `<h2 style="margin-top:30px">Recipe ideas</h2><div class="cards">${l.map(r => `<button class="rc" data-act="recipe" data-v="${esc(r.id)}"><span class="pic">${plate(r)}</span><strong>${esc(r.name)}</strong><small>${esc(r.cuisine)}, ${hrMin(+r.mins)}</small></button>`).join('')}</div>` : ''; };
 function vPantry(items) {
@@ -235,7 +235,75 @@ function vShopping(list) {
   $('sSub').textContent = list.length ? `${list.length - cart} to buy${cart ? `, ${cart} in the cart` : ''}. Food joins this list when it is used up or within ${profile().lead} days of its date.` : 'Food joins this list by itself when it is used up or close to its date.';
   if (!list.length) { $('sList').innerHTML = '<div class="empty"><h2>Nothing to buy</h2><p style="margin-top:8px">Add something above, or open a recipe and send its missing ingredients here.</p></div>'; return; }
   const by = {}; list.forEach(s => (by[(FOODS[s.food] || {aisle:'Other'}).aisle] ||= []).push(s));
-  $('sList').innerHTML = `<div class="row" style="margin-bottom:16px"><button class="b go" data-act="putaway" ${cart ? '' : 'disabled'}>Put ${cart || ''} away in the pantry</button><button class="b" data-act="copylist">Copy list</button></div><div class="two">${AISLES.filter(a => by[a]).map(a => `<section><h2>${esc(a)}</h2><ul class="list">${by[a].map(s => `<li><label><input type="checkbox" data-act="cart" data-v="${esc(s.id)}" ${s.cart ? 'checked' : ''}><span class="${s.cart ? 'done' : ''}">${esc(s.name)}<small>${esc(s.why || s.note || '')}</small></span></label><button class="x" data-act="skip" data-v="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join('')}</ul></section>`).join('')}</div>`;
+  $('sList').innerHTML = `<div class="row" style="margin-bottom:16px"><button class="b go" data-act="putaway" ${cart ? '' : 'disabled'}>Put ${cart || ''} away in the pantry</button><button class="b" data-act="copylist">Copy list</button><a class="b" href="#order" style="text-decoration:none">Order from Amazon</a></div><div class="two">${AISLES.filter(a => by[a]).map(a => `<section><h2>${esc(a)}</h2><ul class="list">${by[a].map(s => `<li><label><input type="checkbox" data-act="cart" data-v="${esc(s.id)}" ${s.cart ? 'checked' : ''}><span class="${s.cart ? 'done' : ''}">${esc(s.name)}<small>${esc(s.why || s.note || '')}</small></span></label><button class="x" data-act="skip" data-v="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join('')}</ul></section>`).join('')}</div>`;
+}
+/* ---------- order: missing food and kitchen tools ---------- */
+// Amazon Associates ID, such as 'name-20'. While it is empty the links still work, but earn nothing and no commission is claimed.
+const AMZ_TAG = '';
+const amzUrl = q => 'https://www.amazon.com/s?k=' + encodeURIComponent(q).replace(/%20/g, '+') + (AMZ_TAG ? '&tag=' + AMZ_TAG : '');
+const amz = (q, name) => `<a class="b amz" href="${esc(amzUrl(q))}" target="_blank" rel="sponsored nofollow noopener" aria-label="Find ${esc(name)} on Amazon${AMZ_TAG ? ', paid link' : ''}">Find on Amazon</a>`;
+const AMZ_Q = {grits:'grits', raisins:'raisins', walnuts:'walnuts', mustard:'dijon mustard', jam:'fruit jam', kale:'fresh kale', snowpeas:'snap peas', peaches:'fresh peaches', swisscheese:'gruyere cheese', whitefish:'cod fillets', wontonwrappers:'wonton wrappers', cannedcorn:'canned corn', squid:'calamari squid'};
+const NO_AMZ = new Set(['whitewine', 'redwine', 'leftovers']); // not sold there, or not something to buy
+const FRESH = new Set(['Produce', 'Meat & fish', 'Dairy & eggs', 'Bakery', 'Frozen']);
+const amzQ = (food, name) => { const f = FOODS[food]; if (!f || food.startsWith('other')) return name; if (AMZ_Q[food]) return AMZ_Q[food]; const can = /\(canned/.test(f.name), n = f.name.toLowerCase().replace(/\s*\(.*?\)/g, ''); return (can ? 'canned ' : '') + n; };
+// id, name, what to search for, everyday item, words in a step that call for it, words that rule it out
+const TOOLS = [
+  ['thermometer', 'Instant-read thermometer', 'instant read meat thermometer', 0, /(read|reach|register|at least|until|to)[^.]{0,40}1[3-9]\d ?°F|\b3[3-7]5?0? ?°F oil|oil[^.]{0,30}3[2-7]\d ?°F/i],
+  ['blender', 'Blender', 'kitchen blender', 0, /\bblend(er)?\b/i, /food processor/i],
+  ['processor', 'Food processor', 'food processor', 0, /food processor/i],
+  ['slowcooker', 'Slow cooker', 'slow cooker', 0, /slow cooker/i],
+  ['mixer', 'Hand mixer', 'electric hand mixer', 0, /(hand|electric|stand) mixer|\bbeat [^.]*\b(sugar|cream|egg whites)/i],
+  ['wok', 'Wok', 'carbon steel wok', 0, /\bwok\b/i, /or (a )?wok|wok or/i],
+  ['castiron', 'Cast iron skillet', 'cast iron skillet 10 inch', 0, /cast.iron/i],
+  ['waffle', 'Waffle iron', 'waffle iron', 0, /waffle (iron|maker)/i],
+  ['steamer', 'Steamer basket', 'steamer basket', 0, /steamer/i],
+  ['skewers', 'Skewers', 'grilling skewers', 0, /skewers?\b/i],
+  ['muffin', 'Muffin pan', '12 cup muffin pan', 0, /muffin (tin|pan|cup|mold)/i],
+  ['loaf', 'Loaf pan', 'loaf pan', 0, /loaf pan/i],
+  ['springform', 'Springform pan', '9 inch springform pan', 0, /springform/i],
+  ['pie', 'Pie dish', '9 inch pie dish', 0, /pie (dish|plate|pan)/i],
+  ['pops', 'Freezer pop molds', 'popsicle molds', 0, /pop molds?|freezer pop|popsicle/i],
+  ['roasting', 'Roasting pan', 'roasting pan with rack', 0, /roasting pan/i],
+  ['mortar', 'Mortar and pestle', 'mortar and pestle', 0, /mortar/i],
+  ['bake913', '9 by 13 inch baking dish', '9x13 baking dish', 1, /(9 by 13|13 by 9)/i],
+  ['bake8', '8 inch square baking dish', '8 inch square baking dish', 1, /(8 by 8|8 inch square|9 by 9)/i],
+  ['bakedish', 'Baking dish', 'ceramic baking dish', 1, /(baking|casserole) dish/i, /\d by \d|inch/i],
+  ['sheetpan', 'Sheet pan', 'half sheet pan', 1, /sheet pan|baking sheet/i],
+  ['rolling', 'Rolling pin', 'rolling pin', 1, /rolling pin|roll (out|the dough|it out|each piece)|roll(ed)? [^.]{0,25}thin/i],
+  ['grater', 'Box grater', 'box grater', 1, /\bgrated?\b|\bzest the\b/i],
+  ['masher', 'Potato masher', 'potato masher', 1, /\bmash\b/i],
+  ['strainer', 'Fine-mesh strainer', 'fine mesh strainer', 1, /\bsieve\b|\bstrain\b/i],
+  ['colander', 'Colander', 'colander', 1, /colander|boil[^.]*\bdrain|drain the (pasta|noodles|potatoes|macaroni)/i],
+  ['whisk', 'Whisk', 'balloon whisk', 1, /\bwhisk/i],
+  ['bigpot', 'Large pot', 'large stock pot with lid', 1, /(large|big|heavy|deep|soup|stock) ?pot\b/i],
+  ['saucepan', 'Saucepan', 'saucepan with lid', 1, /saucepan/i],
+  ['skillet', 'Large skillet', '12 inch skillet with lid', 1, /skillet|frying pan/i],
+  ['parchment', 'Parchment paper', 'parchment paper', 1, /parchment/i]
+];
+const toolsOf = r => TOOLS.filter(t => r.steps.some(x => t[4].test(x) && !(t[5] && t[5].test(x)))).map(t => t[0]);
+function orderFood(shop, one) {
+  const rows = [], on = new Set();
+  if (one) { const f = fit(one); one.ing.forEach((i, n) => { if (i.opt || f.drop.has(n) || BASICS.has(i.food) || (i.food && stock()[i.food])) return; const k = i.food || i.raw.toLowerCase(); if (on.has(k)) return; on.add(k); const s = shop.find(s => s.food ? s.food === i.food : s.name.toLowerCase() === k); rows.push({k, food:i.food, name:i.food ? FOODS[i.food].name : i.raw, note:amount(i, 1), id:s?.id, cart:s?.cart}); }); return rows; }
+  for (const s of shop) { const k = s.food && !s.food.startsWith('other') ? s.food : s.name.toLowerCase(); if (on.has(k)) continue; on.add(k); rows.push({k, food:s.food, name:s.name, note:s.why || s.note, id:s.id, cart:s.cart}); }
+  for (const e of planNeeds()) { const k = e.food || e.name.toLowerCase(); if (on.has(k)) continue; on.add(k); rows.push({k, food:e.food, name:e.name, note:e.note}); }
+  return rows;
+}
+let orderRows = [];
+function vOrder(shop) {
+  const one = ui.orderFor && byId(ui.orderFor), p = profile(), have = new Set(p.tools || []), li = (a, b) => `<li><span style="flex:1">${a}</span><span class="ordb">${b}</span></li>`;
+  orderRows = orderFood(shop, one);
+  const open = orderRows.filter(x => !x.cart), done = orderRows.filter(x => x.cart), aisle = x => FOODS[x.food]?.aisle, fresh = open.filter(x => FRESH.has(aisle(x)) || NO_AMZ.has(x.food)), dry = open.filter(x => !fresh.includes(x));
+  const rs = one ? [one] : [...new Set([...plans().map(x => x.rid), ...p.favs])].map(byId).filter(Boolean), use = new Map(); rs.forEach(r => toolsOf(r).forEach(t => use.has(t) ? use.get(t).push(r.name) : use.set(t, [r.name])));
+  const need = TOOLS.filter(t => use.has(t[0]) && !have.has(t[0])).sort((a, b) => a[3] - b[3] || use.get(b[0]).length - use.get(a[0]).length), own = TOOLS.filter(t => have.has(t[0]));
+  const food = x => li(`<b>${esc(x.name)}</b><small>${esc(x.note || '')}</small>`, (NO_AMZ.has(x.food) ? '<small>Buy this in a store</small>' : amz(amzQ(x.food, x.name), x.name)) + `<button class="x" data-act="ordered" data-v="${esc(x.k)}" aria-label="I ordered ${esc(x.name)}">Ordered</button>`);
+  const why = l => 'For ' + l.slice(0, 2).join(' and ') + (l.length > 2 ? ` and ${l.length - 2} more` : '');
+  $('oSub').textContent = one ? `What you are missing for ${one.name}.` : open.length || need.length ? `${[open.length && `${open.length} ${open.length === 1 ? 'food' : 'foods'}`, need.length && `${need.length} ${need.length === 1 ? 'tool' : 'tools'}`].filter(Boolean).join(' and ')} you may need.` : 'Missing food and kitchen tools show up here.';
+  $('oList').innerHTML = `${one ? `<div class="row" style="margin-bottom:14px"><button class="b" data-act="recipe" data-v="${esc(one.id)}">Back to the recipe</button><button class="b" data-act="orderall">Show everything I need</button></div>` : ''}
+  <p class="note">Each button opens a search on Amazon in a new tab. You pick the item, check the price and pay there.${AMZ_TAG ? ' <b>These are paid links. As an Amazon Associate I earn from qualifying purchases.</b>' : ''}</p>
+  <h2>Food you are missing</h2>${!open.length ? `<p class="sm" style="margin:6px 0 22px">${one ? 'You have everything for this recipe.' : 'Nothing right now. Food appears here from your shopping list and your week plan.'}</p>` : `<div class="two">${dry.length ? `<section><h3>Cupboard food</h3><ul class="list">${dry.map(food).join('')}</ul></section>` : ''}${fresh.length ? `<section><h3>Fresh and frozen</h3><p class="sm">Amazon delivers these only in some areas, so a store may be quicker.</p><ul class="list">${fresh.map(food).join('')}</ul></section>` : ''}</div>`}
+  ${done.length ? `<p class="sm" style="margin-bottom:22px">Ordered or in the cart: ${done.map(x => esc(x.name)).join(', ')}. When it arrives, open <a href="#shopping">Shopping</a> and put it away.</p>` : ''}
+  <h2>Tools your recipes use</h2>${need.length ? `<p class="sm" style="margin:4px 0 0">Based on ${one ? 'this recipe' : 'your week plan and saved recipes'}. Tap “I have it” and the app remembers.</p>${need.some(t => t[3]) ? '<div class="row" style="margin:12px 0 4px"><button class="b" data-act="havebasic">I have the everyday tools</button></div>' : ''}<ul class="list">${need.map(t => li(`<b>${t[1]}</b><small>${esc(why(use.get(t[0])))}</small>`, amz(t[2], t[1]) + `<button class="x" data-act="havetool" data-v="${t[0]}" aria-label="I have a ${t[1].toLowerCase()}">I have it</button>`)).join('')}</ul>` : `<p class="sm" style="margin:6px 0 22px">${rs.length ? 'You have every tool these recipes mention.' : 'Plan your week or save a few recipes, and the tools they use will be listed here.'}</p>`}
+  ${own.length ? `<details style="margin-bottom:26px"><summary style="cursor:pointer;font-weight:600;min-height:44px">Tools you have (${own.length})</summary><ul class="list">${own.map(t => li(t[1], `<button class="x" data-act="notool" data-v="${t[0]}" aria-label="I do not have a ${t[1].toLowerCase()}">Remove</button>`)).join('')}</ul></details>` : ''}`;
 }
 function vMy() {
   const p = profile(), n = book().filter(r => fit(r).ok).length;
@@ -328,14 +396,14 @@ function nutPanel(r) {
 function recipe(id, serves) {
   const r = (cur?.temp && cur.r.id === id) ? cur.r : book().find(x => x.id === id); if (!r) return; const f = fit(r), S = stock(), n = serves || r.serves, k = n / r.serves, s = recipeState(r, S, f.drop), fav = profile().favs.includes(id), temp = cur?.temp && cur.r.id === id ? cur.temp : null;
   cur = {r, serves:n, miss:s.miss, temp};
-  show(r.name, `<div class="rc"><span class="pic" style="aspect-ratio:16/8">${plate(r, 1)}</span></div>${credit(r)}<p style="margin-top:10px">${esc(r.cuisine)}, ${hrMin(+r.mins)}</p><p class="sm noprint" id="awk" hidden></p><div class="row noprint" style="margin-bottom:16px"><button class="b go" data-act="cook">Cook step by step</button>${temp ? '' : `<button class="b" data-act="planadd">${ui.planDay ? 'Add to ' + esc(dayName(ui.planDay)) : 'Add to plan'}</button>`}${r.mine ? '' : `<button class="b" data-act="fav" data-v="${esc(id)}">${fav ? 'Unsave' : 'Save'}</button>`}<button class="b" data-act="moreacts" aria-expanded="false" aria-controls="rMore">More</button></div><div class="row noprint" id="rMore" hidden style="margin:-4px 0 16px">${temp ? '' : '<button class="b" data-act="cooked">I cooked this</button>'}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${window.claude || r.mine ? '' : '<button class="b" data-act="share">Share</button>'}${window.claude ? '' : '<button class="b" data-act="print">Print</button>'}</div>${r.fam === 'usda' ? '<p class="sm">From the US government\'s public recipe collection.</p>' : ''}
+  show(r.name, `<div class="rc"><span class="pic" style="aspect-ratio:16/8">${plate(r, 1)}</span></div>${credit(r)}<p style="margin-top:10px">${esc(r.cuisine)}, ${hrMin(+r.mins)}</p><p class="sm noprint" id="awk" hidden></p><div class="row noprint" style="margin-bottom:16px"><button class="b go" data-act="cook">Cook step by step</button>${temp ? '' : `<button class="b" data-act="planadd">${ui.planDay ? 'Add to ' + esc(dayName(ui.planDay)) : 'Add to plan'}</button>`}${r.mine ? '' : `<button class="b" data-act="fav" data-v="${esc(id)}">${fav ? 'Unsave' : 'Save'}</button>`}<button class="b" data-act="moreacts" aria-expanded="false" aria-controls="rMore">More</button></div><div class="row noprint" id="rMore" hidden style="margin:-4px 0 16px">${temp ? '' : '<button class="b" data-act="cooked">I cooked this</button>'}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${temp ? '' : '<button class="b" data-act="orderrec">Order what I am missing</button>'}${window.claude || r.mine ? '' : '<button class="b" data-act="share">Share</button>'}${window.claude ? '' : '<button class="b" data-act="print">Print</button>'}</div>${r.fam === 'usda' ? '<p class="sm">From the US government\'s public recipe collection.</p>' : ''}
   ${!f.ok ? `<p class="warn"><b class="past">${f.over ? 'This is over a limit you set' : 'This does not fit your rules'}${f.unknown.length || f.blind ? ', or has an ingredient that could not be checked' : ''}.</b></p>` : ''}${f.notes.length ? `<div class="warn"><b>Before you cook</b><br>${f.notes.map(esc).join('<br>')}</div>` : ''}
   <div class="row sp"><h2>Ingredients</h2><div class="row"><button class="b" data-act="serve" data-v="-1" aria-label="Fewer servings">−</button><b>${n} ${n === 1 ? 'serving' : 'servings'}</b><button class="b" data-act="serve" data-v="1" aria-label="More servings">+</button></div></div>
   <ul class="list">${r.ing.map((i, x) => { if (f.drop.has(x)) return `<li><span class="done">${esc(amount(i, k))}</span><small>Leave out for your diet</small></li>`; const h = BASICS.has(i.food) || (i.food && S[i.food]); return `<li><span style="flex:1">${esc(amount(i, k))}${i.opt && !i.raw ? ' (optional)' : ''}</span><small class="${h ? 'good' : ''}">${BASICS.has(i.food) ? '' : h ? 'Have it' + (S[i.food].d.left <= 7 ? ', use soon' : '') : i.opt ? '' : 'Need'}</small></li>`; }).join('')}</ul>
   ${r.mine ? '' : `<h2>Allergens</h2><div class="algs">${allergenHtml(r)}</div>`}
   ${nutPanel(r)}
   <h2>Method</h2><ol class="steps">${r.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>${n !== r.serves ? '<p class="sm">Amounts inside the steps are for the original number of servings. Pan sizes and times may change too.</p>' : ''}
-  <div class="row noprint">${temp ? '<button class="b go" data-act="keepai">Save this recipe</button>' : `<button class="b" data-act="cooked">I cooked this</button>`}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${r.mine && !temp ? `<button class="b bad" data-act="delrecipe" data-v="${esc(id)}">Delete</button>` : ''}</div>`);
+  <div class="row noprint">${temp ? '<button class="b go" data-act="keepai">Save this recipe</button>' : `<button class="b" data-act="cooked">I cooked this</button>`}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${temp ? '' : '<button class="b" data-act="orderrec">Order what I am missing</button>'}${r.mine && !temp ? `<button class="b bad" data-act="delrecipe" data-v="${esc(id)}">Delete</button>` : ''}</div>`);
   $('dlg').dataset.rec = r.id;
 }
 
@@ -596,6 +664,11 @@ const ACT = {
   recipe: v => { cur = null; recipe(v); }, serve: v => recipe(cur.r.id, Math.max(1, Math.min(48, cur.serves + +v))), fav: v => { setProfile({favs:toggle(profile().favs, v)}); recipe(v, cur.serves); },
   more: () => { const y = scrollY; ui.shown += 48; render(); scrollTo(0, y); },
   cookwith: v => { close(); $('rq').value = FOODS[v].name.replace(/ \(.*/, ''); ui.cuisine = ''; ui.ready = ui.favs = false; location.hash = 'recipes'; render(); },
+  orderrec: () => { ui.orderFor = cur.r.id; close(); if (location.hash === '#order') render(); else location.hash = 'order'; scrollTo(0, 0); },
+  orderall: () => { ui.orderFor = ''; render(); scrollTo(0, 0); },
+  ordered: k => { const x = orderRows.find(x => x.k === k); if (!x) return; let id = x.id; if (id && docs[id]) put(id, {...docs[id], cart:true}); else { id = uid('s'); put(id, {kind:'shop', name:x.name, note:x.note || '', cart:true, ...(x.food ? {food:x.food} : {})}); } toast(`${x.name} marked as ordered.`, 'Undo', () => x.id ? put(id, {...docs[id], cart:false}) : put(id, null)); },
+  havetool: t => setProfile({tools:[...new Set([...(profile().tools || []), t])]}), notool: t => setProfile({tools:(profile().tools || []).filter(x => x !== t)}),
+  havebasic: () => setProfile({tools:[...new Set([...(profile().tools || []), ...TOOLS.filter(t => t[3]).map(t => t[0])])]}),
   addmiss: () => { const on = new Set(shopping().map(s => s.food)); let n = 0; for (const i of cur.miss) { if (i.food && on.has(i.food)) continue; n++; addShop(i.food ? FOODS[i.food].name : i.raw, i.food, 'For ' + cur.r.name); } toast(n ? `${n} added to your shopping list.` : 'Those are already on your list.'); },
   cooked: () => { const S = stock(), u = [...new Set(cur.r.ing.filter(i => i.food && S[i.food]).map(i => S[i.food].id))]; if (!u.length) { close(); return toast('Nothing from your pantry was used.'); } show('What did you finish?', `<p>Tick anything that is now used up. It goes on your shopping list.</p><form id="cookF"><ul class="list">${u.map(id => `<li><label><input type="checkbox" value="${esc(id)}">${esc(docs[id].name)}</label></li>`).join('')}</ul><button class="b go">Done</button></form>`); },
   cart: (v, el) => put(v, {...docs[v], cart:el.checked}), skip: v => { const old = docs[v]; if (old.kind === 'item') put(v, old.used ? null : {...old, skip:true, cart:false}); else put(v, null); toast(`${old.name} removed.`, 'Undo', () => put(v, old)); },
