@@ -239,7 +239,8 @@ function vShopping(list) {
 }
 /* ---------- order: missing food and kitchen tools ---------- */
 // Amazon Associates ID, such as 'name-20'. While it is empty the links still work, but earn nothing and no commission is claimed.
-const AMZ_TAG = '';
+// App-store builds open Amazon without the ID: Amazon only credits apps it has approved.
+const AMZ_TAG = (()=>{const n=!!window.ReactNativeWebView;try{if(/^(android-app:\/\/(org\.flytyingrecipes|com\.grainandkerf)\.|app-info:)/.test(document.referrer))sessionStorage.setItem('store_app','1');return n||sessionStorage.getItem('store_app')==='1'}catch(e){return n}})() ? '' : 'cdrstudios-20';
 const amzUrl = q => 'https://www.amazon.com/s?k=' + encodeURIComponent(q).replace(/%20/g, '+') + (AMZ_TAG ? '&tag=' + AMZ_TAG : '');
 const amz = (q, name) => `<a class="b amz" href="${esc(amzUrl(q))}" target="_blank" rel="sponsored nofollow noopener" aria-label="Find ${esc(name)} on Amazon${AMZ_TAG ? ', paid link' : ''}">Find on Amazon</a>`;
 const AMZ_Q = {grits:'grits', raisins:'raisins', walnuts:'walnuts', mustard:'dijon mustard', jam:'fruit jam', kale:'fresh kale', snowpeas:'snap peas', peaches:'fresh peaches', swisscheese:'gruyere cheese', whitefish:'cod fillets', wontonwrappers:'wonton wrappers', cannedcorn:'canned corn', squid:'calamari squid'};
