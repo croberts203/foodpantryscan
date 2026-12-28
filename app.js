@@ -267,9 +267,9 @@ async function install() {
 /* ---------- dialogs ---------- */
 let undo = null, toastT;
 function toast(msg, label, fn) { undo = fn; $('toast').innerHTML = `<span>${esc(msg)}</span>${label ? `<button data-act="undo">${esc(label)}</button>` : ''}`; $('toast').hidden = false; ($('dlg').open ? $('dlg') : document.body).append($('toast')); clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, label ? 7000 : 4500); }
-function show(title, html) { stopCam(); $('dT').textContent = title; $('dB').innerHTML = html; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; }
+function show(title, html) { stopCam(); $('dT').textContent = title; $('dB').innerHTML = html; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; $('dlg').dataset.rec = ''; setTimeout(awake); }
 function close() { $('dlg').close(); }
-$('dlg').addEventListener('close', () => { stopCam(); ck = null; awake(false); tick(); draft = null; again = false; document.body.append($('toast')); });
+$('dlg').addEventListener('close', () => { stopCam(); ck = null; $('dlg').dataset.rec = ''; awake(); tick(); draft = null; again = false; document.body.append($('toast')); });
 
 let draft = null, again = false;
 function itemForm(d) {
@@ -328,7 +328,7 @@ function nutPanel(r) {
 function recipe(id, serves) {
   const r = (cur?.temp && cur.r.id === id) ? cur.r : book().find(x => x.id === id); if (!r) return; const f = fit(r), S = stock(), n = serves || r.serves, k = n / r.serves, s = recipeState(r, S, f.drop), fav = profile().favs.includes(id), temp = cur?.temp && cur.r.id === id ? cur.temp : null;
   cur = {r, serves:n, miss:s.miss, temp};
-  show(r.name, `<div class="rc"><span class="pic" style="aspect-ratio:16/8">${plate(r, 1)}</span></div>${credit(r)}<p style="margin-top:10px">${esc(r.cuisine)}, ${hrMin(+r.mins)}</p><div class="row noprint" style="margin-bottom:16px"><button class="b go" data-act="cook">Cook step by step</button>${temp ? '' : `<button class="b" data-act="planadd">${ui.planDay ? 'Add to ' + esc(dayName(ui.planDay)) : 'Add to plan'}</button>`}${r.mine ? '' : `<button class="b" data-act="fav" data-v="${esc(id)}">${fav ? 'Unsave' : 'Save'}</button>`}<button class="b" data-act="moreacts" aria-expanded="false" aria-controls="rMore">More</button></div><div class="row noprint" id="rMore" hidden style="margin:-4px 0 16px">${temp ? '' : '<button class="b" data-act="cooked">I cooked this</button>'}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${window.claude || r.mine ? '' : '<button class="b" data-act="share">Share</button>'}${window.claude ? '' : '<button class="b" data-act="print">Print</button>'}</div>${r.fam === 'usda' ? '<p class="sm">From the US government\'s public recipe collection.</p>' : ''}
+  show(r.name, `<div class="rc"><span class="pic" style="aspect-ratio:16/8">${plate(r, 1)}</span></div>${credit(r)}<p style="margin-top:10px">${esc(r.cuisine)}, ${hrMin(+r.mins)}</p><p class="sm noprint" id="awk" hidden></p><div class="row noprint" style="margin-bottom:16px"><button class="b go" data-act="cook">Cook step by step</button>${temp ? '' : `<button class="b" data-act="planadd">${ui.planDay ? 'Add to ' + esc(dayName(ui.planDay)) : 'Add to plan'}</button>`}${r.mine ? '' : `<button class="b" data-act="fav" data-v="${esc(id)}">${fav ? 'Unsave' : 'Save'}</button>`}<button class="b" data-act="moreacts" aria-expanded="false" aria-controls="rMore">More</button></div><div class="row noprint" id="rMore" hidden style="margin:-4px 0 16px">${temp ? '' : '<button class="b" data-act="cooked">I cooked this</button>'}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${window.claude || r.mine ? '' : '<button class="b" data-act="share">Share</button>'}${window.claude ? '' : '<button class="b" data-act="print">Print</button>'}</div>${r.fam === 'usda' ? '<p class="sm">From the US government\'s public recipe collection.</p>' : ''}
   ${!f.ok ? `<p class="warn"><b class="past">${f.over ? 'This is over a limit you set' : 'This does not fit your rules'}${f.unknown.length || f.blind ? ', or has an ingredient that could not be checked' : ''}.</b></p>` : ''}${f.notes.length ? `<div class="warn"><b>Before you cook</b><br>${f.notes.map(esc).join('<br>')}</div>` : ''}
   <div class="row sp"><h2>Ingredients</h2><div class="row"><button class="b" data-act="serve" data-v="-1" aria-label="Fewer servings">−</button><b>${n} ${n === 1 ? 'serving' : 'servings'}</b><button class="b" data-act="serve" data-v="1" aria-label="More servings">+</button></div></div>
   <ul class="list">${r.ing.map((i, x) => { if (f.drop.has(x)) return `<li><span class="done">${esc(amount(i, k))}</span><small>Leave out for your diet</small></li>`; const h = BASICS.has(i.food) || (i.food && S[i.food]); return `<li><span style="flex:1">${esc(amount(i, k))}${i.opt && !i.raw ? ' (optional)' : ''}</span><small class="${h ? 'good' : ''}">${BASICS.has(i.food) ? '' : h ? 'Have it' + (S[i.food].d.left <= 7 ? ', use soon' : '') : i.opt ? '' : 'Need'}</small></li>`; }).join('')}</ul>
@@ -336,6 +336,7 @@ function recipe(id, serves) {
   ${nutPanel(r)}
   <h2>Method</h2><ol class="steps">${r.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>${n !== r.serves ? '<p class="sm">Amounts inside the steps are for the original number of servings. Pan sizes and times may change too.</p>' : ''}
   <div class="row noprint">${temp ? '<button class="b go" data-act="keepai">Save this recipe</button>' : `<button class="b" data-act="cooked">I cooked this</button>`}${s.miss.length ? `<button class="b" data-act="addmiss">Add ${s.miss.length} missing to shopping</button>` : ''}${r.mine && !temp ? `<button class="b bad" data-act="delrecipe" data-v="${esc(id)}">Delete</button>` : ''}</div>`);
+  $('dlg').dataset.rec = r.id;
 }
 
 /* ---------- cook step by step, with timers ---------- */
@@ -344,7 +345,17 @@ let ck = null, lock = null, timers = [], beat = null;
 function stepTimes(t) { const out = [], re = /(\d+(?:\.\d+)?)(?: to (\d+(?:\.\d+)?))? (hour|minute)s?(?: (?:and )?(\d+) minutes)?(?! a pound)/g; let m;
   while ((m = re.exec(t))) { const h = m[3] === 'hour', min = +m[1] * (h ? 60 : 1) + (h && m[4] ? +m[4] : 0); if (min >= 1 && min <= 720 && !out.some(x => x.min === min)) out.push({min, text:m[0]}); } return out.slice(0, 4); }
 const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
-async function awake(on) { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => lock = null); if (!ck) { lock?.release(); } } else if (!on) { lock?.release(); lock = null; } } catch { lock = null; } }
+// The screen stays on while a recipe or its steps are open. Phones drop this when the page is hidden, so it is asked for again on return.
+const cooking = () => $('dlg').open && !!$('dlg').dataset.rec && !document.hidden; let asking = false;
+const awakeNote = () => { const e = $('awk'); if (e) { e.hidden = asking; e.textContent = lock ? 'Your screen stays on while this recipe is open.' : 'Your screen may turn off while you cook. Turning off battery saver can help.'; } };
+async function awake() {
+  if (!cooking()) { const l = lock; lock = null; if (l) l.release().catch(() => {}); return; }
+  if (lock || asking) return awakeNote();
+  asking = true;
+  try { const l = await navigator.wakeLock.request('screen'); if (cooking()) { lock = l; l.addEventListener('release', () => { if (lock === l) { lock = null; awakeNote(); } }); } else l.release().catch(() => {}); } catch {}
+  asking = false; awakeNote();
+}
+$('dlg').addEventListener('click', () => { if (!lock) setTimeout(awake); });
 let audio = null; const wakeAudio = () => { try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.(); } catch {} };
 function beep() { try { for (let i = 0; i < 6; i++) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .45; o.frequency.value = i % 2 ? 880 : 660; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .4); } } catch {} try { navigator.vibrate?.([300, 150, 300, 150, 300]); } catch {} }
 function tick() {
@@ -361,7 +372,8 @@ function cookStep() {
   show(r.name, `<p class="sm" role="status">Step ${n + 1} of ${r.steps.length}</p><div class="meter" style="margin:-4px 0 18px"><i style="width:${(n + 1) / r.steps.length * 100}%"></i></div><p class="big">${esc(t)}</p>
   ${times.length ? `<div class="row" style="margin-bottom:18px">${times.map(x => `<button class="b" data-act="timer" data-v="${x.min}">Start timer: ${x.min >= 60 ? Math.floor(x.min / 60) + ' hr' + (x.min % 60 ? ' ' + x.min % 60 + ' min' : '') : x.min + ' min'}</button>`).join('')}</div>` : ''}
   ${serves !== r.serves ? `<p class="sm">You are cooking for ${serves}. Amounts written in the steps are for ${r.serves}, so go by the ingredient list.</p>` : ''}${use.length ? `<div class="note"><b>Named in this step</b> <span class="sm">(full recipe amounts)</span><ul style="margin:4px 0 0;padding-left:20px">${use.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-  <div class="row sp"><button class="b" data-act="step" data-v="-1">${n ? 'Back' : 'All ingredients'}</button>${last ? '<button class="b go" data-act="cookdone">Finish</button>' : '<button class="b go" data-act="step" data-v="1">Next step</button>'}</div>`);
+  <div class="row sp"><button class="b" data-act="step" data-v="-1">${n ? 'Back' : 'All ingredients'}</button>${last ? '<button class="b go" data-act="cookdone">Finish</button>' : '<button class="b go" data-act="step" data-v="1">Next step</button>'}</div><p class="sm" id="awk" style="margin-top:14px" hidden></p>`);
+  $('dlg').dataset.rec = r.id;
 }
 
 /* ---------- meal plan ---------- */
@@ -563,10 +575,10 @@ const ACT = {
   sudiet: v => { setProfile({diets:toggle(profile().diets, v)}); setup(); }, sulike: v => { setProfile({likes:toggle(profile().likes, v), likesOnly:false}); setup(); }, supeople: v => { setProfile({people:profile().people === +v ? 0 : +v}); setup(); },
   quick, tapfood: v => { picked.has(v) ? picked.delete(v) : picked.add(v); quick(); }, quickadd: () => { const t = today(), ids = [...picked].map(food => { const id = uid('i'); put(id, {kind:'item', name:short(food), food, loc:FOODS[food].loc, qty:1, added:t, base:t}); return id; }); picked.clear(); close(); location.hash = 'pantry'; route(); scrollTo(0, 0); toast(`${ids.length} ${ids.length === 1 ? 'food' : 'foods'} added.`, 'Undo', () => ids.forEach(id => put(id, null))); },
   people: v => setProfile({people:profile().people === +v ? 0 : +v}), spin: () => { ui.spin = ((ui.spin || 0) + 1) % 5; render(); }, swap, bigtext: () => setProfile({big:!profile().big}), moreacts: (v, t) => { const m = $('rMore'); m.hidden = !m.hidden; t.setAttribute('aria-expanded', !m.hidden); },
-  cook: () => { wakeAudio(); ck = {r:cur.r, serves:cur.serves, n:0, drop:fit(cur.r).drop}; awake(true); cookStep(); },
-  step: v => { if (!ck) return; if (ck.n + +v < 0) { const c = ck; ck = null; awake(false); return recipe(c.r.id, c.serves); } ck.n = Math.min(ck.r.steps.length - 1, ck.n + +v); cookStep(); },
+  cook: () => { wakeAudio(); ck = {r:cur.r, serves:cur.serves, n:0, drop:fit(cur.r).drop}; awake(); cookStep(); },
+  step: v => { if (!ck) return; if (ck.n + +v < 0) { const c = ck; ck = null; awake(); return recipe(c.r.id, c.serves); } ck.n = Math.min(ck.r.steps.length - 1, ck.n + +v); cookStep(); },
   timer: v => { wakeAudio(); timers.push({id:uid('t'), name:ck ? `${ck.r.name}, step ${ck.n + 1}` : 'Timer', end:Date.now() + v * 6e4}); tick(); }, untimer: v => { timers = timers.filter(t => t.id !== v); tick(); },
-  cookdone: () => { ck = null; awake(false); cur.temp ? recipe(cur.r.id) : ACT.cooked(); },
+  cookdone: () => { ck = null; awake(); cur.temp ? recipe(cur.r.id) : ACT.cooked(); },
   planadd: () => { if (ui.planDay) return addPlan(ui.planDay); show('Which day?', `<p>${esc(cur.r.name)}</p><div style="display:grid;gap:10px">${week().map(d => { const l = plans().filter(p => p.day === d); return `<button class="b" style="text-align:start" data-act="planon" data-v="${d}">${dayName(d)[0].toUpperCase() + dayName(d).slice(1)}, ${parse(d).toLocaleDateString('en-US', {month:'short', day:'numeric'})}${l.length ? ` <small>(${esc(l.map(p => p.name).join(', '))})</small>` : ''}</button>`; }).join('')}</div>`); }, planon: v => addPlan(v),
   pickfor: v => { ui.planDay = v; location.hash = 'recipes'; route(); scrollTo(0, 0); }, unpick: () => { ui.planDay = ''; render(); }, fillweek: fillWeek,
   planopen: v => { const p = docs[v]; cur = null; recipe(p.rid, p.serves); }, unplan: v => { const old = docs[v]; put(v, null); toast(`${old.name} removed.`, 'Undo', () => put(v, old)); },
@@ -608,7 +620,7 @@ document.addEventListener('submit', e => { e.preventDefault(); const id = e.targ
   if (id === 'recF') { const lines = s => $(s).value.split('\n').map(x => x.trim()).filter(Boolean), nid = uid('r'); put(nid, {kind:'recipe', name:$('nName').value.trim(), serves:+$('nServes').value || 4, mins:+$('nMins').value || 30, lines:lines('nIng'), steps:lines('nSteps')}); cur = null; recipe(nid); } });
 addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (!ck || !$('dlg').open) return; if (e.key === 'ArrowRight' && ck.n < ck.r.steps.length - 1) ACT.step(1); if (e.key === 'ArrowLeft' && ck.n) ACT.step(-1); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (cam) { stopCam(); if ($('camMsg')) { $('cam').hidden = true; $('camMsg').innerHTML = 'The camera is paused. <button class="x" data-act="scan">Start it again</button>'; } } } else { render(); if (ck) awake(true); tick(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (cam) { stopCam(); if ($('camMsg')) { $('cam').hidden = true; $('camMsg').innerHTML = 'The camera is paused. <button class="x" data-act="scan">Start it again</button>'; } } } else { render(); awake(); tick(); } });
 // Backups: only well-formed entries are taken, and a file that breaks the page is undone.
 $('restoreF').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const old = docs;
   try { if (f.size > 5e6) throw 0; const j = JSON.parse(await f.text()); if (j.app !== 'food-pantry-scan' || !j.docs || typeof j.docs !== 'object') throw 0;
