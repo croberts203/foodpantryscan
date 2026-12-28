@@ -1162,29 +1162,3 @@ const RECIPES = (RECIPE_ROWS.trim() + '\n' + MORE_ROWS.trim()).split('\n').map(r
     ing:c[5].split(';').map(s => { const opt = s[0]==='?'; const [k,a='',p=''] = (opt?s.slice(1):s).split(':'); const m = a.match(/^([\d.]+)\s*(.*)$/); return {food:k, n:m?+m[1]:null, unit:m?m[2]:a, prep:p, opt}; }),
     steps:c[6].split('~').map(stepText), fam:c[7] || ''};
 });
-
-/* ---------- allergens, shared by the app and tools/build-pages.js ---------- */
-const ALLERGENS = [['gluten','Wheat or gluten'],['milk','Milk'],['egg','Egg'],['peanut','Peanut'],['nut','Tree nuts'],['soy','Soy'],['fish','Fish'],['shell','Shellfish'],['sesame','Sesame']];
-// Allergens the notes or steps name that the ingredient itself does not carry.
-const HIDDEN = {'m-qu-ng-turmeric-noodles':{sesame:'sesame rice crackers'}};
-// Things a recipe suggests serving or swapping in. Easy to leave out, so they warn instead of hiding the recipe.
-const BREAD = {gluten:'bread, if you serve it'}, SPREAD = {milk:'butter, if you spread it'};
-const ASIDE = {'ac-l-ezme-spicy-tomato-salad':BREAD, 'ajvar-roasted-pepper-spread':BREAD, 'fish-and-shrimp-cioppino':BREAD, 'bara-brith-welsh-tea-loaf':SPREAD, 'barmbrack-irish-tea-bread':SPREAD, 'pinakbet-vegetable-stew':{shell:'shrimp paste, if you use it instead of fish sauce'}, 'vegetarian-spaghetti-sauce':{gluten:'pasta, if you serve it over regular pasta'}, 'chickpea-dip':{gluten:'pita chips or crackers, if you serve them'}};
-// {has, opt, may}: allergen -> the ingredients it comes from
-function allergens(r) {
-  const id = r.id.slice(2), has = {}, opt = {}, may = {}, put = (o, t, n) => { const l = o[t] ??= []; if (!l.includes(n)) l.push(n); };
-  for (const i of r.ing) { const f = FOODS[i.food]; if (!f) continue; const n = f.name.toLowerCase().replace(/ \(.*\)/, '');
-    for (const [t] of ALLERGENS) { if (f.has.includes(t)) put(i.opt ? opt : has, t, n); else if (f.may.includes(t)) put(may, t, n); } }
-  for (const t in HIDDEN[id]) put(has, t, HIDDEN[id][t]);
-  for (const t in ASIDE[id]) put(opt, t, ASIDE[id][t]);
-  for (const t in has) { delete opt[t]; delete may[t]; }
-  return {has, opt, may};
-}
-function allergenHtml(r) {
-  const a = allergens(r), e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), list = o => ALLERGENS.filter(([t]) => o[t]).map(([t, n]) => `<li><b>${n}</b>: ${e(o[t].join(o[t].some(x => x.includes(',')) ? '; ' : ', '))}</li>`).join(''), foods = r.ing.map(i => i.food), h = list(a.has), o = list(a.opt), m = list(a.may);
-  return (h ? `<p>Contains:</p><ul class="alg">${h}</ul>` : '<p>None of the nine major allergens is in the main ingredients.</p>')
-    + (o ? `<p>Only if you add it:</p><ul class="alg">${o}</ul>` : '') + (m ? `<p>Read the label. Some brands contain:</p><ul class="alg">${m}</ul>` : '')
-    + (foods.some(f => /^coconut/.test(f)) ? '<p>This has coconut, which the FDA does not list as a tree nut.</p>' : '')
-    + (foods.some(f => ['clams','mussels','squid','oystersauce'].includes(f)) ? '<p>US labels do not have to declare clams, mussels or oysters as an allergen. They are counted as shellfish here.</p>' : '');
-}
-const hrMin = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '');
