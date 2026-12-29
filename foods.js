@@ -1,6 +1,6 @@
 // Food catalog. One line per food:
 // key|Name|aisle|usual place (P pantry, F fridge, Z freezer)|days in P|days in F|days in Z|days once opened|contains|may contain (check label)|other names|colour
-// Storage days use the short end of the FoodSafety.gov, NMSU E-118 and Clemson HGIC charts; foods those charts do not list use a cautious estimate.
+// Storage days use the short end of the FoodSafety.gov, FDA, NMSU E-118 and Clemson HGIC charts; foods those charts do not list use a cautious estimate.
 const FOOD_ROWS = `
 chickenbreast|Chicken breast|Meat & fish|F||1|270||meat poultry||chicken,chicken breasts,chicken tenders,poultry|#f0c9a0
 chickenthighs|Chicken thighs|Meat & fish|F||1|270||meat poultry||chicken thigh,drumsticks,chicken legs|#e6b483
@@ -18,7 +18,7 @@ lunchmeat|Lunch meat|Meat & fish|F||14|30|3|meat|pork poultry beef gluten milk s
 hotdogs|Hot dogs|Meat & fish|F||14|30|7|meat|pork poultry beef gluten milk soy|hot dog,franks,wieners|#c65a43
 salmon|Salmon|Meat & fish|F||1|60||fish||salmon fillets,salmon fillet|#f58a63
 whitefish|White fish (cod, flounder, snapper)|Meat & fish|F||1|180||fish||cod,flounder,tilapia,snapper,grouper,halibut,fish fillets,fish,redfish,trout|#f3ead9
-shrimp|Shrimp|Meat & fish|F||3|180||shell||prawns|#f79b7d
+shrimp|Shrimp|Meat & fish|F||1|90||shell||prawns|#f79b7d
 eggs|Eggs|Dairy & eggs|F||21|||egg||egg|#ffd257
 milk|Milk|Dairy & eggs|F||7|||milk||whole milk,2% milk,skim milk,lowfat milk|#fbfaf3
 buttermilk|Buttermilk|Dairy & eggs|F||7|||milk|||#f8f2df
@@ -190,7 +190,7 @@ riceflour|Rice flour|Baking|P|365|||180|starch|gluten|white rice flour|#f7f4ec
 semolina|Semolina|Baking|P|240|||150|gluten starch||semolina flour,sooji,rava|#f1dca0
 whitewine|Dry white wine|Other|P|365|||3|alcohol||wine|#f2e3a0
 groundlamb|Ground lamb|Meat & fish|F||1|90||meat red||lamb mince|#a3523f
-lamb|Lamb stew meat|Meat & fish|F||3|120||meat red||lamb,lamb shoulder,lamb chops,leg of lamb|#94402f
+lamb|Lamb stew meat|Meat & fish|F||1|90||meat red||lamb,lamb shoulder,lamb chops,leg of lamb|#94402f
 paneer|Paneer|Dairy & eggs|F||14|90|5|milk||paneer cheese|#fbf4e0
 swisscheese|Swiss or Gruyère cheese|Dairy & eggs|F||90|180|28|milk|meat|swiss cheese,gruyere,gruyère,emmental|#f4d98a
 miso|Miso paste|Oils & condiments|F||180||90|soy|gluten fish alcohol|miso,white miso,red miso|#c98d4b

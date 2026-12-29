@@ -11,4 +11,5 @@ Home pantry, shopping list and recipe app. Static files; everything a person add
 - `zxing.min.js`: ZXing barcode reader, Apache 2.0
 - `tools/build-pages.js`: after changing foods or recipes, run `node tools/build-pages.js` to refresh ingredients, allergens and times on the pages in `recipes/`. It does not create pages for new recipes
 - Allergens come from the ingredients in `foods.js`. When a note or step names an allergen its ingredient does not carry, add it to `HIDDEN` or `ASIDE` at the end of `recipes.js`
+- `how-long/`: storage-time pages, made by `node tools/build-keeps.js` from `tools/keeps-data.js`. Never edit the pages by hand. Every time must be copied from the chart named beside it. Run it after changing recipes too
 - Order tab: links are plain Amazon searches. The Amazon Associates ID goes in `AMZ_TAG` near the end of `app.js`; the required disclosure appears by itself once it is set

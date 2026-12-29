@@ -16,6 +16,7 @@ const chips = `<!--filter--><form class="skip" hidden aria-label="Leave out alle
 for (const d of dirs) {
   const f = path.join(root, 'recipes', d, 'index.html'), old = fs.readFileSync(f, 'utf8'); let t = old;
   t = t.replace(/\ba (?=[AEIO][a-z]+ (?:&(?:amp;)? \w+ )?recipe with)/g, 'an ').replace('/blog/blog.css?v=3', '/blog/blog.css?v=4');
+  if (!t.includes('href="/how-long/"')) t = t.replace('<a href="/blog/">All posts</a>', '<a href="/how-long/">How long food keeps</a> <a href="/blog/">All posts</a>');
   t = t.replace(/<small>(\d+) min, serves/g, (_, m) => `<small>${hrMin(+m)}, serves`);
   const r = byId.get(idOf[d]);
   if (idOf[d]) {
