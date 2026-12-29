@@ -15,7 +15,8 @@ for (const d of dirs) { const m = read(`recipes/${d}/index.html`).match(/href="\
 const chips = `<!--filter--><form class="skip" hidden aria-label="Leave out allergens"><p><b>Leave out dishes with</b></p><div>${ALLERGENS.map(([t, w]) => `<button type="button" aria-pressed="false" data-t="${t}">${w}</button>`).join('')}</div><p class="meta" role="status"></p></form><script src="/recipes/filter.js?v=1" defer></script><!--/filter-->`;
 for (const d of dirs) {
   const f = path.join(root, 'recipes', d, 'index.html'), old = fs.readFileSync(f, 'utf8'); let t = old;
-  t = t.replace(/\ba (?=[AEIO][a-z]+ (?:&(?:amp;)? \w+ )?recipe with)/g, 'an ').replace('/blog/blog.css?v=3', '/blog/blog.css?v=4');
+  t = t.replace(/\ba (?=[AEIO][a-z]+ (?:&(?:amp;)? \w+ )?recipe with)/g, 'an ').replace(/\/blog\/blog\.css\?v=\d+/, '/blog/blog.css?v=5');
+  if (!t.includes('href="/cook-with/"')) t = t.replace('<a href="/recipes/">Recipes by cuisine</a>', '<a href="/cook-with/">Cook with what you have</a> <a href="/recipes/">Recipes by cuisine</a>');
   if (!t.includes('href="/how-long/"')) t = t.replace('<a href="/blog/">All posts</a>', '<a href="/how-long/">How long food keeps</a> <a href="/blog/">All posts</a>');
   t = t.replace(/<small>(\d+) min, serves/g, (_, m) => `<small>${hrMin(+m)}, serves`);
   const r = byId.get(idOf[d]);

@@ -1166,10 +1166,15 @@ const RECIPES = (RECIPE_ROWS.trim() + '\n' + MORE_ROWS.trim()).split('\n').map(r
 /* ---------- allergens, shared by the app and tools/build-pages.js ---------- */
 const ALLERGENS = [['gluten','Wheat or gluten'],['milk','Milk'],['egg','Egg'],['peanut','Peanut'],['nut','Tree nuts'],['soy','Soy'],['fish','Fish'],['shell','Shellfish'],['sesame','Sesame']];
 // Allergens the notes or steps name that the ingredient itself does not carry.
-const HIDDEN = {'m-qu-ng-turmeric-noodles':{sesame:'sesame rice crackers'}};
+const HIDDEN = {'m-qu-ng-turmeric-noodles':{sesame:'sesame rice crackers'}, 'cheesy-hash-brown-casserole':{meat:'cream of chicken soup', poultry:'cream of chicken soup'}, 'budae-jjigae-army-stew':{pork:'canned pork or ham', red:'canned pork or ham'}};
 // Things a recipe suggests serving or swapping in. Easy to leave out, so they warn instead of hiding the recipe.
-const BREAD = {gluten:'bread, if you serve it'}, SPREAD = {milk:'butter, if you spread it'};
-const ASIDE = {'ac-l-ezme-spicy-tomato-salad':BREAD, 'ajvar-roasted-pepper-spread':BREAD, 'fish-and-shrimp-cioppino':BREAD, 'bara-brith-welsh-tea-loaf':SPREAD, 'barmbrack-irish-tea-bread':SPREAD, 'pinakbet-vegetable-stew':{shell:'shrimp paste, if you use it instead of fish sauce'}, 'vegetarian-spaghetti-sauce':{gluten:'pasta, if you serve it over regular pasta'}, 'chickpea-dip':{gluten:'pita chips or crackers, if you serve them'}};
+const BREAD = {gluten:'bread, if you serve it'}, FLAT = {gluten:'flatbread, if you serve it'}, SPREAD = {milk:'butter, if you spread it'};
+const ASIDE = {'ac-l-ezme-spicy-tomato-salad':BREAD, 'ajvar-roasted-pepper-spread':BREAD, 'fish-and-shrimp-cioppino':BREAD, 'bara-brith-welsh-tea-loaf':SPREAD, 'barmbrack-irish-tea-bread':SPREAD, 'pinakbet-vegetable-stew':{shell:'shrimp paste, if you use it instead of fish sauce'}, 'vegetarian-spaghetti-sauce':{gluten:'pasta, if you serve it over regular pasta'}, 'chickpea-dip':{gluten:'pita chips or crackers, if you serve them'},
+  'caramel-sauce':{gluten:'French toast, if you serve it', egg:'French toast, if you serve it'}, 'misir-wat':FLAT, 'ethiopian-beef-tibs':FLAT, 'aloo-matar-potatoes-and-peas':FLAT, 'charoset-with-apples-and-walnuts':{gluten:'matzo, if you serve it', alcohol:'red wine, if you use it instead of grape juice'},
+  'arroz-negro-with-shrimp':{fish:'fish broth, if you use it instead of chicken broth'},
+  'b-nh-canh-thick-noodle-soup-with-pork':{gluten:'udon, if you use it instead of rice noodles'},
+  'carbonade-flamande-beef-stew':{alcohol:'dark beer, if you use it for half the broth'}, 'caribbean-rum-cake':{alcohol:'dark rum, if you use it instead of orange juice'}, 'canel-s-de-bordeaux':{alcohol:'rum, if you use it instead of orange juice'}, 'baba-soaked-cakes-with-whipped-cream':{alcohol:'dark rum, if you add it to the syrup'},
+  'pancit-palabok':{pork:'ground pork, if you use it instead of beef'}, 'empanadas-de-pino':{pork:'lard, if you use it instead of butter'}, 'ensaimada-from-mallorca':{pork:'lard, if you use it instead of butter', meat:'lard, if you use it instead of butter'}};
 // {has, opt, may}: allergen -> the ingredients it comes from
 function allergens(r) {
   const id = r.id.slice(2), has = {}, opt = {}, may = {}, put = (o, t, n) => { const l = o[t] ??= []; if (!l.includes(n)) l.push(n); };

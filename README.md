@@ -13,3 +13,4 @@ Home pantry, shopping list and recipe app. Static files; everything a person add
 - Allergens come from the ingredients in `foods.js`. When a note or step names an allergen its ingredient does not carry, add it to `HIDDEN` or `ASIDE` at the end of `recipes.js`
 - `how-long/`: storage-time pages, made by `node tools/build-keeps.js` from `tools/keeps-data.js`. Never edit the pages by hand. Every time must be copied from the chart named beside it. Run it after changing recipes too
 - Order tab: links are plain Amazon searches. The Amazon Associates ID goes in `AMZ_TAG` near the end of `app.js`; the required disclosure appears by itself once it is set
+- `cook-with/`: "What can I make with ..." pages, made by `node tools/build-cookwith.js` from the recipe pages. Never edit the pages by hand (`pick.js` is the only hand-written file). After changing recipes run, in this order: `build-pages.js`, `build-cookwith.js`, `build-keeps.js`
