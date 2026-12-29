@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.foodpantryscan.app",
+      "sha256_cert_fingerprints": [
+        "09:2F:C2:71:9C:A2:CF:E3:55:32:DC:B8:4E:54:06:0A:1D:E9:0B:9B:10:13:6E:9E:F9:F0:63:1E:F5:77:88:F9",
+        "C2:4A:03:F9:04:60:7E:4F:10:3D:3F:F2:F1:53:4D:39:2C:AC:39:F3:C5:5B:C7:1D:40:01:D3:F8:D8:B7:3F:E9"
+      ]
+    }
+  }
+]
