@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Food Pantry Scan</title>
+<title>Food Pantry Scan: pantry tracker, expiration dates and recipes</title>
 <meta name="claude:search" content="Food Pantry Scan, a home pantry and recipe app. Scan barcodes to add food, see when each item should be replaced on illustrated shelves, get an automatic shopping list, and browse recipes from 31 cuisines filtered to your diet, allergies, sodium and carb limits and favorite foods. Yellow and plum look with drawn jars, cans and plates. Also: food inventory, expiration tracker, grocery list, cookbook.">
 <meta name="description" content="Scan groceries, know when to replace them, and cook from more than 7,600 recipes that fit your diet.">
 <link rel="canonical" href="https://foodpantryscan.com/">
 <meta property="og:title" content="Food Pantry Scan">
 <meta property="og:description" content="Scan groceries, know when to replace them, and cook from more than 7,600 recipes that fit your diet.">
 <meta property="og:url" content="https://foodpantryscan.com/">
-<meta property="og:image" content="https://foodpantryscan.com/icon-512.png">
+<meta property="og:image" content="https://foodpantryscan.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffd23f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#5b2a66" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -116,7 +119,7 @@ dialog #timers{position:sticky;translate:none;left:0;top:8px;width:auto;margin:0
 <main id="v-my-food" hidden><div class="band"><div class="w"><h1>My food</h1><p>Recipes that break a rule you set here disappear from the app. Diet and allergy checks use each recipe’s ingredient list.</p></div></div><div class="w" id="mBody" style="padding-top:22px"></div></main>
 <p data-amazon-disclosure style="margin:20px auto;padding:0 16px;text-align:center;font-size:14px">As an Amazon Associate I earn from qualifying purchases.</p>
 
-<style>.bl{border-top:2px solid var(--line);margin-top:40px;padding:30px 0 34px}.bl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:16px 0 20px}.bl .g a{color:inherit;text-decoration:none;font:700 18px/1.2 Gabarito,sans-serif}.bl .g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:9px;background:var(--sunk)}.bl a.b{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bl a.b.go{color:var(--btnink)}</style><section class="bl"><div class="w"><h2>From the blog</h2><div class="g"><a href="blog/one-hour-pantry-reset/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/500px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg" alt="" loading="lazy" class="">Reset your pantry in one hour</a><a href="blog/seven-pantry-dinners/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Healthy_Spaghetti_bolognese_-_49859910097.jpg/500px-Healthy_Spaghetti_bolognese_-_49859910097.jpg" alt="" loading="lazy" class="">Seven pantry dinners, one shopping trip</a><a href="blog/what-food-dates-mean/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Healthy_Cereal_with_Berries.jpg/500px-Healthy_Cereal_with_Berries.jpg" alt="" loading="lazy" class="">What the date on the package really means</a></div><div class="row"><a class="b go" href="blog/#join">Get the free Pantry Pack</a><a class="b" href="cook-with/">What can I make with what I have?</a><a class="b" href="how-long/">How long does food last?</a><a class="b" href="blog/">Read the blog</a><a class="b" href="recipes/">Recipes by cuisine</a><a class="b" href="privacy.html">Privacy</a></div></div></section>
+<style>.bl{border-top:2px solid var(--line);margin-top:40px;padding:30px 0 34px}.bl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:16px 0 20px}.bl .g a{color:inherit;text-decoration:none;font:700 18px/1.2 Gabarito,sans-serif}.bl .g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:9px;background:var(--sunk)}.bl a.b{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bl a.b.go{color:var(--btnink)}</style><section class="bl"><div class="w"><h2>From the blog</h2><div class="g"><a href="blog/one-hour-pantry-reset/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/500px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg" alt="" loading="lazy" class="">Reset your pantry in one hour</a><a href="blog/seven-pantry-dinners/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Healthy_Spaghetti_bolognese_-_49859910097.jpg/500px-Healthy_Spaghetti_bolognese_-_49859910097.jpg" alt="" loading="lazy" class="">Seven pantry dinners, one shopping trip</a><a href="blog/what-food-dates-mean/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Healthy_Cereal_with_Berries.jpg/500px-Healthy_Cereal_with_Berries.jpg" alt="" loading="lazy" class="">What the date on the package really means</a></div><div class="row"><a class="b go" href="blog/#join">Get the free Pantry Pack</a><a class="b" href="cook-with/">What can I make with what I have?</a><a class="b" href="instead-of/">Out of something? What to use instead</a> <a class="b" href="how-long/">How long does food last?</a><a class="b" href="blog/">Read the blog</a><a class="b" href="recipes/">Recipes by cuisine</a><a class="b" href="privacy.html">Privacy</a></div></div></section>
 <style>
 dialog[open]{display:flex;flex-direction:column}dialog{border:0;border-radius:20px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#1c1020b0}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:20px 20px 0}.db{padding:14px 20px 22px}.cl{border:0;background:var(--sunk);border-radius:99px;min-width:44px;height:44px;font-size:22px;line-height:1}
@@ -131,14 +134,15 @@ dialog[open]{display:flex;flex-direction:column}dialog{border:0;border-radius:20
 <div id="toast" role="status" hidden></div><div id="timers" role="timer" hidden></div>
 <input id="restoreF" type="file" accept=".json,application/json" hidden aria-label="Backup file">
 <input id="photo" type="file" accept="image/*" capture="environment" hidden aria-label="Photo of a package">
-<script src="foods.js?v=36"></script>
-<script src="recipes2.js?v=36"></script>
-<script src="recipes.js?v=36"></script>
-<script src="nutrition.js?v=36"></script>
-<script src="pics.js?v=36"></script>
-<script src="photos.js?v=36"></script>
-<script src="pages.js?v=36"></script>
-<script src="how-long/map.js?v=36"></script>
-<script src="app.js?v=36"></script>
+<script src="foods.js?v=37"></script>
+<script src="recipes2.js?v=37"></script>
+<script src="recipes.js?v=37"></script>
+<script src="nutrition.js?v=37"></script>
+<script src="pics.js?v=37"></script>
+<script src="photos.js?v=37"></script>
+<script src="pages.js?v=37"></script>
+<script src="how-long/map.js?v=37"></script>
+<script src="instead-of/map.js?v=37"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>

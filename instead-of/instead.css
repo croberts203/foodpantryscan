@@ -1,0 +1,9 @@
+.answer{font:700 clamp(21px,3.4vw,26px)/1.35 Gabarito,Figtree,sans-serif;margin:0 0 22px}
+.calc{background:var(--sunk);border-radius:20px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600}.calc select{font:inherit;font-size:18px;color:inherit;min-height:48px;padding:8px 12px;border:1.5px solid var(--soft);border-radius:11px;background:var(--panel)}
+.skip{margin-top:18px}.skip fieldset{border:0;padding:0;margin:0}.skip legend{font-weight:700;padding:0;margin:0 0 8px}
+.swap{border-top:1px solid var(--line);padding:20px 0 16px}.swap h3{margin:0 0 6px;font-size:23px}.swap .use{color:var(--soft);font-weight:600;margin:0 0 8px;font-size:16px}.swap ul{margin:0 0 10px;padding-left:22px;font-size:20px;font-weight:600}.swap ul li{margin-bottom:3px}.swap p{margin:0 0 6px}.swap p.meta{font-size:16px}
+.danger{border:2px solid var(--red);border-radius:16px;padding:16px 20px;margin:26px 0}.danger h2{margin:0 0 6px;font-size:22px}.danger p{margin:0 0 6px}
+.find{max-width:420px;font-weight:600;font-size:16px;display:grid;gap:4px}.find input{font:inherit;font-weight:400;font-size:17px;color:inherit;min-height:48px;padding:9px 13px;border:1.5px solid var(--soft);border-radius:11px;background:var(--panel);width:100%}.none{margin:12px 0 0}.none:empty{display:none}
+.kl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px}.kl li{margin:0;border-top:1px solid var(--line)}.kl a{display:block;text-decoration:none;padding:13px 0;height:100%}.kl b{display:block;font:700 19px/1.2 Gabarito,Figtree,sans-serif}.kl a:hover b{text-decoration:underline}.kl span{color:var(--soft);font-size:16px;line-height:1.45;display:block;margin-top:3px}
+.keep small{display:block;font-weight:400;font-size:14px}.keep{max-width:820px}
+@media(max-width:520px){.calc label{flex:1 0 100%}}

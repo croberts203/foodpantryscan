@@ -1,0 +1,3 @@
+// Made by tools/build-instead.js: which "use instead" page covers which food.
+window.SWAPS = {"cream":"heavy-cream","buttermilk":"buttermilk","milk":"milk","sourcream":"sour-cream","yogurt":"yogurt","condensedmilk":"sweetened-condensed-milk","eggs":"eggs","mayo":"mayonnaise","butter":"butter","vegoil":"vegetable-oil","bakingpowder":"baking-powder","bakingsoda":"baking-soda","cornstarch":"cornstarch","brownsugar":"brown-sugar","powderedsugar":"powdered-sugar","sugar":"sugar","breadcrumbs":"breadcrumbs","tomatopaste":"tomato-paste","lemon":"lemon-juice"};
+window.BAKE_SWAPS = ["eggs","vegoil","bakingpowder","bakingsoda","sugar"];

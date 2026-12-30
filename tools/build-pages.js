@@ -18,6 +18,7 @@ for (const d of dirs) {
   t = t.replace(/\ba (?=[AEIO][a-z]+ (?:&(?:amp;)? \w+ )?recipe with)/g, 'an ').replace(/\/blog\/blog\.css\?v=\d+/, '/blog/blog.css?v=5');
   if (!t.includes('href="/cook-with/"')) t = t.replace('<a href="/recipes/">Recipes by cuisine</a>', '<a href="/cook-with/">Cook with what you have</a> <a href="/recipes/">Recipes by cuisine</a>');
   if (!t.includes('href="/how-long/"')) t = t.replace('<a href="/blog/">All posts</a>', '<a href="/how-long/">How long food keeps</a> <a href="/blog/">All posts</a>');
+  if (!t.includes('<a href="/instead-of/">')) t = t.replace('<a href="/how-long/">How long food keeps</a>', '<a href="/instead-of/">What to use instead</a> <a href="/how-long/">How long food keeps</a>');
   t = t.replace(/<small>(\d+) min, serves/g, (_, m) => `<small>${hrMin(+m)}, serves`);
   const r = byId.get(idOf[d]);
   if (idOf[d]) {
