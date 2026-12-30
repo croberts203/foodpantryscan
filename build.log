@@ -1,0 +1,336 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preBibleReleaseBuild UP-TO-DATE
+> Task :app:processBibleReleaseNavigationResources
+> Task :app:generateBibleReleaseResValues
+> Task :app:compileBibleReleaseNavigationResources
+> Task :app:mapBibleReleaseSourceSetPaths
+> Task :app:generateBibleReleaseResources
+> Task :app:createBibleReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksBibleRelease
+> Task :app:processBibleReleaseMainManifest
+> Task :app:mergeBibleReleaseResources
+> Task :app:processBibleReleaseManifest
+> Task :app:processApplicationManifestBibleReleaseForBundle
+> Task :app:checkBibleReleaseAarMetadata
+> Task :app:packageBibleReleaseResources
+> Task :app:extractBibleReleaseVersionControlInfo
+> Task :app:parseBibleReleaseLocalResources
+> Task :app:mergeBibleReleaseShaders
+> Task :app:compileBibleReleaseShaders NO-SOURCE
+> Task :app:generateBibleReleaseAssets UP-TO-DATE
+> Task :app:mergeBibleReleaseAssets
+> Task :app:processBibleReleaseManifestForPackage
+> Task :app:desugarBibleReleaseFileDependencies
+> Task :app:generateBibleReleaseBuildConfig
+> Task :app:processBibleReleaseJavaRes NO-SOURCE
+> Task :app:javaPreCompileBibleRelease
+> Task :app:processBibleReleaseResources
+> Task :app:bundleBibleReleaseResources
+> Task :app:mergeBibleReleaseJavaResource
+
+> Task :app:compileBibleReleaseJavaWithJavac
+Note: /home/runner/work/foodpantryscan/foodpantryscan/app/src/main/java/com/cdrstudios/shell/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderBibleRelease
+> Task :app:mergeBibleReleaseGlobalSynthetics
+> Task :app:mergeBibleReleaseStartupProfile
+> Task :app:checkBibleReleaseDuplicateClasses
+> Task :app:mergeBibleReleaseJniLibFolders
+> Task :app:mergeBibleReleaseNativeLibs NO-SOURCE
+> Task :app:stripBibleReleaseDebugSymbols NO-SOURCE
+> Task :app:writeBibleReleaseAppMetadata
+> Task :app:mergeBibleReleaseArtProfile
+> Task :app:collectBibleReleaseDependencies
+> Task :app:configureBibleReleaseDependencies
+> Task :app:extractBibleReleaseNativeSymbolTables NO-SOURCE
+> Task :app:prePantryReleaseBuild UP-TO-DATE
+> Task :app:parseBibleReleaseIntegrityConfig
+> Task :app:processPantryReleaseNavigationResources
+> Task :app:compilePantryReleaseNavigationResources
+> Task :app:generatePantryReleaseResValues
+> Task :app:mapPantryReleaseSourceSetPaths
+> Task :app:generatePantryReleaseResources
+> Task :app:createPantryReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksPantryRelease
+> Task :app:processPantryReleaseMainManifest
+> Task :app:processPantryReleaseManifest
+> Task :app:processApplicationManifestPantryReleaseForBundle
+> Task :app:checkPantryReleaseAarMetadata
+> Task :app:packagePantryReleaseResources
+> Task :app:processPantryReleaseManifestForPackage
+> Task :app:extractPantryReleaseVersionControlInfo
+> Task :app:checkPantryReleaseDuplicateClasses
+> Task :app:parsePantryReleaseLocalResources
+> Task :app:generatePantryReleaseBuildConfig
+> Task :app:javaPreCompilePantryRelease
+> Task :app:desugarPantryReleaseFileDependencies
+> Task :app:mergePantryReleaseStartupProfile
+> Task :app:mergePantryReleaseResources
+> Task :app:mergePantryReleaseShaders
+> Task :app:compilePantryReleaseShaders NO-SOURCE
+> Task :app:generatePantryReleaseAssets UP-TO-DATE
+> Task :app:mergePantryReleaseAssets
+> Task :app:processPantryReleaseJavaRes NO-SOURCE
+> Task :app:processPantryReleaseResources
+> Task :app:mergeExtDexBibleRelease
+> Task :app:mergePantryReleaseJavaResource
+> Task :app:bundlePantryReleaseResources
+> Task :app:mergeExtDexPantryRelease
+
+> Task :app:compilePantryReleaseJavaWithJavac
+Note: /home/runner/work/foodpantryscan/foodpantryscan/app/src/main/java/com/cdrstudios/shell/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderPantryRelease
+> Task :app:mergePantryReleaseJniLibFolders
+> Task :app:mergePantryReleaseGlobalSynthetics
+> Task :app:mergePantryReleaseNativeLibs NO-SOURCE
+> Task :app:stripPantryReleaseDebugSymbols NO-SOURCE
+> Task :app:writePantryReleaseAppMetadata
+> Task :app:collectPantryReleaseDependencies
+> Task :app:configurePantryReleaseDependencies
+> Task :app:extractPantryReleaseNativeSymbolTables NO-SOURCE
+> Task :app:parsePantryReleaseIntegrityConfig
+> Task :app:preRockReleaseBuild UP-TO-DATE
+> Task :app:mergePantryReleaseArtProfile
+> Task :app:mergeDexBibleRelease
+> Task :app:processRockReleaseNavigationResources
+> Task :app:buildBibleReleasePreBundle
+> Task :app:compileRockReleaseNavigationResources
+> Task :app:generateRockReleaseResValues
+> Task :app:mapRockReleaseSourceSetPaths
+> Task :app:generateRockReleaseResources
+> Task :app:createRockReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRockRelease
+> Task :app:processRockReleaseMainManifest
+> Task :app:processRockReleaseManifest
+> Task :app:processApplicationManifestRockReleaseForBundle
+> Task :app:checkRockReleaseAarMetadata
+> Task :app:compileBibleReleaseArtProfile
+> Task :app:packageRockReleaseResources
+> Task :app:mergeDexPantryRelease
+> Task :app:mergeRockReleaseResources
+> Task :app:parseRockReleaseLocalResources
+> Task :app:buildPantryReleasePreBundle
+> Task :app:extractRockReleaseVersionControlInfo
+> Task :app:processRockReleaseManifestForPackage
+> Task :app:checkRockReleaseDuplicateClasses
+> Task :app:generateRockReleaseBuildConfig
+> Task :app:javaPreCompileRockRelease
+> Task :app:desugarRockReleaseFileDependencies
+> Task :app:mergeRockReleaseStartupProfile
+> Task :app:compilePantryReleaseArtProfile
+> Task :app:processRockReleaseResources
+> Task :app:packageBibleReleaseBundle
+> Task :app:packagePantryReleaseBundle
+> Task :app:bundleRockReleaseResources
+> Task :app:signBibleReleaseBundle
+> Task :app:signPantryReleaseBundle
+
+> Task :app:compileRockReleaseJavaWithJavac
+Note: /home/runner/work/foodpantryscan/foodpantryscan/app/src/main/java/com/cdrstudios/shell/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:produceBibleReleaseBundleIdeListingFile
+> Task :app:createBibleReleaseBundleListingFileRedirect
+> Task :app:bundleBibleRelease
+> Task :app:producePantryReleaseBundleIdeListingFile
+> Task :app:createPantryReleaseBundleListingFileRedirect
+> Task :app:bundlePantryRelease
+> Task :app:dexBuilderRockRelease
+> Task :app:mergeRockReleaseShaders
+> Task :app:compileRockReleaseShaders NO-SOURCE
+> Task :app:generateRockReleaseAssets UP-TO-DATE
+> Task :app:mergeRockReleaseAssets
+> Task :app:processRockReleaseJavaRes NO-SOURCE
+> Task :app:mergeRockReleaseGlobalSynthetics
+> Task :app:mergeRockReleaseJniLibFolders
+> Task :app:mergeRockReleaseNativeLibs NO-SOURCE
+> Task :app:stripRockReleaseDebugSymbols NO-SOURCE
+> Task :app:writeRockReleaseAppMetadata
+> Task :app:mergeRockReleaseArtProfile
+> Task :app:collectRockReleaseDependencies
+> Task :app:configureRockReleaseDependencies
+> Task :app:extractRockReleaseNativeSymbolTables NO-SOURCE
+> Task :app:preBibleDebugBuild UP-TO-DATE
+> Task :app:parseRockReleaseIntegrityConfig
+> Task :app:mergeBibleDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateBibleDebugBuildConfig
+> Task :app:javaPreCompileBibleDebug
+> Task :app:mergeExtDexRockRelease
+> Task :app:checkBibleDebugAarMetadata
+> Task :app:processBibleDebugNavigationResources
+> Task :app:compileBibleDebugNavigationResources
+> Task :app:generateBibleDebugResValues
+> Task :app:mergeRockReleaseJavaResource
+> Task :app:mapBibleDebugSourceSetPaths
+> Task :app:generateBibleDebugResources
+> Task :app:packageBibleDebugResources
+> Task :app:createBibleDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksBibleDebug
+> Task :app:parseBibleDebugLocalResources
+> Task :app:processBibleDebugMainManifest
+> Task :app:processBibleDebugManifest
+> Task :app:mergeBibleDebugShaders
+> Task :app:processBibleDebugManifestForPackage
+> Task :app:compileBibleDebugShaders NO-SOURCE
+> Task :app:generateBibleDebugAssets UP-TO-DATE
+> Task :app:mergeBibleDebugAssets
+> Task :app:mergeBibleDebugResources
+> Task :app:compressBibleDebugAssets
+> Task :app:desugarBibleDebugFileDependencies
+> Task :app:processBibleDebugJavaRes NO-SOURCE
+> Task :app:mergeBibleDebugJavaResource
+> Task :app:checkBibleDebugDuplicateClasses
+> Task :app:mergeBibleDebugJniLibFolders
+> Task :app:processBibleDebugResources
+> Task :app:mergeDexRockRelease
+> Task :app:buildRockReleasePreBundle
+> Task :app:compileRockReleaseArtProfile
+
+> Task :app:compileBibleDebugJavaWithJavac
+Note: /home/runner/work/foodpantryscan/foodpantryscan/app/src/main/java/com/cdrstudios/shell/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:packageRockReleaseBundle
+> Task :app:dexBuilderBibleDebug
+> Task :app:mergeBibleDebugGlobalSynthetics
+> Task :app:mergeLibDexBibleDebug
+> Task :app:mergeBibleDebugNativeLibs NO-SOURCE
+> Task :app:stripBibleDebugDebugSymbols NO-SOURCE
+> Task :app:mergeProjectDexBibleDebug
+> Task :app:signRockReleaseBundle
+> Task :app:mergeExtDexBibleDebug
+> Task :app:validateSigningBibleDebug
+> Task :app:produceRockReleaseBundleIdeListingFile
+> Task :app:createRockReleaseBundleListingFileRedirect
+> Task :app:bundleRockRelease
+> Task :app:bundleRelease
+> Task :app:writeBibleDebugAppMetadata
+> Task :app:writeBibleDebugSigningConfigVersions
+> Task :app:prePantryDebugBuild UP-TO-DATE
+> Task :app:mergePantryDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generatePantryDebugBuildConfig
+> Task :app:javaPreCompilePantryDebug
+> Task :app:checkPantryDebugAarMetadata
+> Task :app:processPantryDebugNavigationResources
+> Task :app:compilePantryDebugNavigationResources
+> Task :app:generatePantryDebugResValues
+> Task :app:mapPantryDebugSourceSetPaths
+> Task :app:generatePantryDebugResources
+> Task :app:packagePantryDebugResources
+> Task :app:createPantryDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksPantryDebug
+> Task :app:processPantryDebugMainManifest
+> Task :app:processPantryDebugManifest
+> Task :app:processPantryDebugManifestForPackage
+> Task :app:mergePantryDebugShaders
+> Task :app:compilePantryDebugShaders NO-SOURCE
+> Task :app:generatePantryDebugAssets UP-TO-DATE
+> Task :app:mergePantryDebugAssets
+> Task :app:compressPantryDebugAssets
+> Task :app:checkPantryDebugDuplicateClasses
+> Task :app:parsePantryDebugLocalResources
+> Task :app:desugarPantryDebugFileDependencies
+> Task :app:mergeLibDexPantryDebug
+> Task :app:processPantryDebugJavaRes NO-SOURCE
+> Task :app:mergePantryDebugResources
+> Task :app:packageBibleDebug
+> Task :app:mergePantryDebugJavaResource
+> Task :app:createBibleDebugApkListingFileRedirect
+> Task :app:assembleBibleDebug
+> Task :app:mergePantryDebugJniLibFolders
+> Task :app:mergePantryDebugNativeLibs NO-SOURCE
+> Task :app:stripPantryDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningPantryDebug
+> Task :app:writePantryDebugAppMetadata
+> Task :app:writePantryDebugSigningConfigVersions
+> Task :app:preRockDebugBuild UP-TO-DATE
+> Task :app:mergeRockDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateRockDebugBuildConfig
+> Task :app:javaPreCompileRockDebug
+> Task :app:processPantryDebugResources
+> Task :app:checkRockDebugAarMetadata
+
+> Task :app:compilePantryDebugJavaWithJavac
+Note: /home/runner/work/foodpantryscan/foodpantryscan/app/src/main/java/com/cdrstudios/shell/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderPantryDebug
+> Task :app:processRockDebugNavigationResources
+> Task :app:compileRockDebugNavigationResources
+> Task :app:mergePantryDebugGlobalSynthetics
+> Task :app:generateRockDebugResValues
+> Task :app:mergeProjectDexPantryDebug
+> Task :app:mapRockDebugSourceSetPaths
+> Task :app:generateRockDebugResources
+> Task :app:packageRockDebugResources
+> Task :app:createRockDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksRockDebug
+> Task :app:parseRockDebugLocalResources
+> Task :app:mergeRockDebugResources
+> Task :app:processRockDebugMainManifest
+> Task :app:processRockDebugManifest
+> Task :app:mergeRockDebugShaders
+> Task :app:compileRockDebugShaders NO-SOURCE
+> Task :app:generateRockDebugAssets UP-TO-DATE
+> Task :app:mergeExtDexPantryDebug
+> Task :app:mergeRockDebugAssets
+> Task :app:compressRockDebugAssets
+> Task :app:processRockDebugManifestForPackage
+> Task :app:desugarRockDebugFileDependencies
+> Task :app:processRockDebugJavaRes NO-SOURCE
+> Task :app:checkRockDebugDuplicateClasses
+> Task :app:mergeRockDebugJavaResource
+> Task :app:mergeLibDexRockDebug
+> Task :app:processRockDebugResources
+> Task :app:mergeRockDebugJniLibFolders
+
+> Task :app:compileRockDebugJavaWithJavac
+Note: /home/runner/work/foodpantryscan/foodpantryscan/app/src/main/java/com/cdrstudios/shell/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:packagePantryDebug
+> Task :app:createPantryDebugApkListingFileRedirect
+> Task :app:assemblePantryDebug
+> Task :app:dexBuilderRockDebug
+> Task :app:mergeRockDebugNativeLibs NO-SOURCE
+> Task :app:stripRockDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningRockDebug
+> Task :app:writeRockDebugAppMetadata
+> Task :app:writeRockDebugSigningConfigVersions
+> Task :app:mergeRockDebugGlobalSynthetics
+> Task :app:mergeProjectDexRockDebug
+> Task :app:mergeExtDexRockDebug
+> Task :app:packageRockDebug
+> Task :app:createRockDebugApkListingFileRedirect
+> Task :app:assembleRockDebug
+> Task :app:assembleDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/foodpantryscan/foodpantryscan/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 19s
+234 actionable tasks: 234 executed

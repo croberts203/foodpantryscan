@@ -1,0 +1,125 @@
+
+===== pantry
+Performing Streamed Install
+Success
+TotalTime: 6151
+url/title                  https://foodpantryscan.com/ | Food Pantry Scan: pantry tracker, expiration dates and recipes
+flags                      ["1","1",true]
+serviceWorker              activated
+fits width                 412/412
+install button hidden      true
+amazon tags in page        0
+camera                     480x640
+speech voices              0 voices 
+speech speaks              start,end
+mic buttons                0
+copy                       ok
+save file                  clicked
+  -> topResumedActivity=ActivityRecord{76486756 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t7}
+share                      ok
+  -> topResumedActivity=ActivityRecord{183868847 u0 com.android.intentresolver/.ChooserActivityLauncher t7}
+print                      ok
+  -> topResumedActivity=ActivityRecord{256312093 u0 com.android.printspooler/.ui.PrintActivity t7}
+photo picker               <input id="photo" type="file" accept="image/*" capture="environment" hidden="" aria-label=
+  -> topResumedActivity=ActivityRecord{30647035 u0 com.android.camera2/com.android.camera.CaptureActivity t7}
+  before link -> topResumedActivity=ActivityRecord{37627381 u0 com.foodpantryscan.app/com.cdrstudios.shell.MainActivity t7}
+outside link               clicked
+  -> topResumedActivity=ActivityRecord{262858648 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t8}
+still on our page          https://foodpantryscan.com/
+go to                      https://foodpantryscan.com/#recipes
+after back                 https://foodpantryscan.com/
+  -> topResumedActivity=ActivityRecord{37627381 u0 com.foodpantryscan.app/com.cdrstudios.shell.MainActivity t7}
+offline reopen             https://foodpantryscan.com/ | Food Pantry Scan Pantry Recipes Plan Shopping Order My food Fill your pantry Ta
+after try again            https://foodpantryscan.com/
+
+===== rock
+Performing Streamed Install
+Success
+TotalTime: 2851
+url/title                  https://rockandfossilfinder.com/ | Rock and Fossil Finder: identify rocks, minerals and fossils
+flags                      ["1","1",true]
+serviceWorker              activated
+fits width                 412/412
+install button hidden      true
+amazon tags in page        0
+camera                     480x640
+location                   got a position
+kids links showing         0
+speech voices              17 voices en
+speech speaks              start,end
+mic buttons                0
+copy                       ok
+save file                  clicked
+  -> topResumedActivity=ActivityRecord{257718467 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t11}
+share                      ok
+  -> topResumedActivity=ActivityRecord{13754202 u0 com.android.intentresolver/.ChooserActivityLauncher t11}
+print                      ok
+  -> topResumedActivity=ActivityRecord{164137233 u0 com.android.printspooler/.ui.PrintActivity t11}
+photo picker               <input type="file" id="cam" accept="image/*" capture="environment">
+  -> topResumedActivity=ActivityRecord{65497560 u0 com.android.camera2/com.android.camera.CaptureActivity t11}
+  before link -> topResumedActivity=ActivityRecord{3588548 u0 com.rockandfossilfinder.app/com.cdrstudios.shell.MainActivity t11}
+outside link               clicked
+  -> topResumedActivity=ActivityRecord{214215078 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t12}
+still on our page          https://rockandfossilfinder.com/
+go to                      https://rockandfossilfinder.com/#identify
+after back                 https://rockandfossilfinder.com/
+  -> topResumedActivity=ActivityRecord{3588548 u0 com.rockandfossilfinder.app/com.cdrstudios.shell.MainActivity t11}
+offline reopen             https://rockandfossilfinder.com/ | Identify Near me My finds Guide Ask Tools English Español Português What did you
+after try again            https://rockandfossilfinder.com/
+
+===== bible
+Performing Streamed Install
+Success
+TotalTime: 2186
+url/title                  https://biblestruth.com/app/ | Bible Sources
+flags                      ["1","1",true]
+serviceWorker              activated
+fits width                 412/412
+install button hidden      none on page
+amazon tags in page        0
+speech voices              17 voices en
+speech speaks              start,end
+mic buttons                0
+copy                       ok
+save file                  clicked
+  -> topResumedActivity=ActivityRecord{112802982 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t15}
+share                      ok
+  -> topResumedActivity=ActivityRecord{118117574 u0 com.android.intentresolver/.ChooserActivityLauncher t15}
+print                      ok
+  -> topResumedActivity=ActivityRecord{164917355 u0 com.android.printspooler/.ui.PrintActivity t15}
+  before link -> topResumedActivity=ActivityRecord{161074112 u0 com.biblestruth.app/com.cdrstudios.shell.MainActivity t15}
+outside link               clicked
+  -> topResumedActivity=ActivityRecord{246534499 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t16}
+still on our page          https://biblestruth.com/app/
+go to                      https://biblestruth.com/app/#/read/Genesis/1
+after back                 https://biblestruth.com/app/
+  -> topResumedActivity=ActivityRecord{161074112 u0 com.biblestruth.app/com.cdrstudios.shell.MainActivity t15}
+offline reopen             https://biblestruth.com/app/ | Bible Sources 📖 Read 🔍 Study ⇆ NT vs Hebrew ⚠ Difficult 🌱 Good Ideas ⚖ Compar
+after try again            https://biblestruth.com/app/
+
+crashes: none
+12-30 23:12:01.436  4909  4951 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.foodpantryscan.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 23:12:16.005  5181  5245 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.foodpantryscan.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 23:12:16.005  5181  5245 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.foodpantryscan.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 23:14:24.347  6998  7052 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.rockandfossilfinder.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 23:14:24.347  6998  7052 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.rockandfossilfinder.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 23:15:40.728  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:40.734  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:40.735  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:40.735  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:40.735  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:40.736  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:40.947  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:48.335  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:54.734  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:15:57.661  7305  7305 I chromium: [INFO:CONSOLE(34)] "Uncaught (in promise) TypeError: Failed to execute 'clone' on 'Response': Response body is already used", source: https://biblestruth.com/app/sw.js (34)
+12-30 23:16:03.282  7717  7764 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.biblestruth.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 23:16:03.283  7717  7764 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.biblestruth.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 23:16:06.026  7717  7717 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://biblestruth.com/data/manifest.json?b=069b4d4e" resulted in a network error response: the promise was rejected.", source:  (0)
+12-30 23:16:06.026  7717  7717 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to convert value to 'Response'.", source: https://biblestruth.com/app/sw.js (0)
+12-30 23:16:06.071  7717  7717 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to convert value to 'Response'.", source: https://biblestruth.com/app/sw.js (0)
+12-30 23:16:06.226  7717  7717 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://biblestruth.com/canons.json?b=069b4d4e" resulted in a network error response: the promise was rejected.", source:  (0)
+12-30 23:16:06.226  7717  7717 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to convert value to 'Response'.", source: https://biblestruth.com/app/sw.js (0)
+12-30 23:16:06.226  7717  7717 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to convert value to 'Response'.", source: https://biblestruth.com/app/sw.js (0)
+12-30 23:16:06.235  7717  7717 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://biblestruth.com/ctx-refs.json?b=069b4d4e" resulted in a network error response: the promise was rejected.", source:  (0)
+12-30 23:16:06.235  7717  7717 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to convert value to 'Response'.", source: https://biblestruth.com/app/sw.js (0)
