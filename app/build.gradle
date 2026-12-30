@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.cdrstudios.shell'
+  compileSdk 36
+  defaultConfig { minSdk 24; targetSdk 36; versionCode 2; versionName '2.0.0' }
+  buildFeatures { buildConfig true }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  flavorDimensions = ['app']
+  productFlavors {
+    pantry { applicationId 'com.foodpantryscan.app'
+      manifestPlaceholders = [host: 'foodpantryscan.com']
+      buildConfigField 'String', 'HOST', '"foodpantryscan.com"'; buildConfigField 'String', 'START', '"https://foodpantryscan.com/"' }
+    rock { applicationId 'com.rockandfossilfinder.app'
+      manifestPlaceholders = [host: 'rockandfossilfinder.com']
+      buildConfigField 'String', 'HOST', '"rockandfossilfinder.com"'; buildConfigField 'String', 'START', '"https://rockandfossilfinder.com/"' }
+    bible { applicationId 'com.biblestruth.app'
+      manifestPlaceholders = [host: 'biblestruth.com']
+      buildConfigField 'String', 'HOST', '"biblestruth.com"'; buildConfigField 'String', 'START', '"https://biblestruth.com/app/"' }
+  }
+  lint { abortOnError false; checkReleaseBuilds false }
+}
+dependencies { implementation 'androidx.core:core:1.16.0'; implementation 'androidx.webkit:webkit:1.14.0' }
