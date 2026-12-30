@@ -6,6 +6,8 @@
  def(navigator,'share',function(d){d=d||{};N.share(String(d.title||''),String(d.text||''),d.url?new URL(d.url,location.href).href:'');return Promise.resolve()});
  def(navigator,'canShare',function(d){return !(d&&d.files)});
  if(navigator.clipboard)def(navigator.clipboard,'writeText',function(t){N.copy(String(t));return Promise.resolve()});
+ // Voice typing is not available in an app window; the keyboard has its own microphone.
+ def(window,'SpeechRecognition',undefined);def(window,'webkitSpeechRecognition',undefined);
  window.print=function(){N.print()};
  var save=function(a){fetch(a.href).then(function(r){return r.blob()}).then(function(b){var f=new FileReader();f.onload=function(){N.save(a.download||'download',b.type||'application/octet-stream',String(f.result).split(',')[1]||'')};f.readAsDataURL(b)})};
  var mine=function(a){return a&&a.hasAttribute&&a.hasAttribute('download')&&/^(blob|data):/.test(a.href)};

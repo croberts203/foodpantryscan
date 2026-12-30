@@ -58,6 +58,7 @@ for (const [f, p, h] of A) {
   }
   await t('speech voices', 'new Promise(r=>setTimeout(()=>r(speechSynthesis.getVoices().length+" voices "+[...new Set(speechSynthesis.getVoices().map(v=>v.lang.slice(0,2)))].join()),3000))');
   await t('speech speaks', 'new Promise(r=>{const u=new SpeechSynthesisUtterance("In the beginning"),l=[];u.lang="en-US";u.onstart=()=>l.push("start");u.onend=()=>r(l+",end");u.onerror=()=>r(l+",error");speechSynthesis.speak(u);setTimeout(()=>r(l+",no end"),15000)})');
+  await t('mic buttons', 'document.querySelectorAll("button.mic").length');
   await t('copy', 'navigator.clipboard.writeText("hello").then(()=>"ok")');
   await t('save file', '(()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["{}"],{type:"application/json"}));a.download="test-backup.json";a.click();return "clicked"})()');
   await zz(4); console.log('  ->', top()); shot(f + '-2-save'); await back();
