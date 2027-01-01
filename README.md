@@ -16,3 +16,4 @@ Home pantry, shopping list and recipe app. Static files; everything a person add
 - `cook-with/`: "What can I make with ..." pages, made by `node tools/build-cookwith.js` from the recipe pages. Never edit the pages by hand (`pick.js` is the only hand-written file). After changing recipes run, in this order: `build-pages.js`, `build-cookwith.js`, `build-keeps.js`, `build-instead.js`
 - `instead-of/`: "What can I use instead of ..." pages, made by `node tools/build-instead.js` from `tools/instead-data.js`. Never edit the pages by hand (`instead.js` and `instead.css` are hand-written). Every amount must be copied from the chart named beside it. It also adds the "Out of something?" line to recipe pages and makes `map.js`, which the app uses
 - `share.png`: the 1200x630 picture shown when the home page or a swap page is shared
+- `tools/shop.js`: the "Order for this recipe" Amazon links on recipe pages, added by `build-pages.js`

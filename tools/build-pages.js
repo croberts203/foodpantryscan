@@ -2,6 +2,7 @@
 // Run from the site folder after changing foods.js or recipes.js:  node tools/build-pages.js
 // Safe to run again: it replaces what it wrote before. It does not create pages for new recipes.
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const shop = require('./shop.js');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const app = read('app.js').split('\n'), line = s => { const n = app.findIndex(l => l.startsWith(s)); if (n < 0) throw Error('app.js no longer has: ' + s); return n; };
 const a0 = line('function amount('), amountSrc = app.slice(a0, line('const one = ') + 1).join('\n');
@@ -28,6 +29,8 @@ for (const d of dirs) {
     t = swap(t, /"recipeIngredient":\[.*?\](?=,"recipeInstructions")/, '"recipeIngredient":' + JSON.stringify(ing).replace(/</g, '\\u003c'), d + ' data');
     t = t.replace(/<!--allergens-->[\s\S]*?<!--\/allergens-->/, '');
     t = swap(t, /<h2>Steps<\/h2>/, `<!--allergens--><h2>Allergens</h2>${allergenHtml(r)}<!--/allergens--><h2>Steps</h2>`, d + ' steps');
+    t = t.replace(/<!--shop-->[\s\S]*?<!--\/shop-->/, '');
+    t = swap(t, /(<h2>Steps<\/h2><ol>)([\s\S]*?)<\/ol>/, (m, _, st) => m + shop(ing, st), d + ' shop');
     t = t.replace(/(<img [^>]*?)alt="[^"]*"([^>]*class="hero")/, (_, a, b) => `${a}alt="${esc(r.name).replace(/"/g, '&quot;')}"${b}`); n++;
   } else if (/-food$/.test(d)) {
     t = t.replace(/<!--filter-->[\s\S]*?<!--\/filter-->/, '');
